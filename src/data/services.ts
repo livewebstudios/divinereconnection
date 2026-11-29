@@ -95,7 +95,7 @@ export const services: Service[] = [
       'No-touch Pranic Healing with certified healer Stella Crispo. In person in Essex County or at a distance. $65, sliding scale.',
     h1: 'Pranic Healing with Stella Crispo.',
     intro:
-      'Pranic Healing is a no-touch energy practice. Stella works with your energy to clear what feels heavy and strengthen what feels depleted, in person in Montclair or at a distance.',
+      'Pranic Healing is a no-touch energy practice. Stella works with your energy to clear what feels heavy and strengthen what feels depleted. Healings are all remote unless in-person specifically requested.',
     card: 'A no-touch energy practice. It works in person or at a distance, and you do not need to be present in real time.',
     price: '$65',
     priceNote: 'per session, sliding scale available',
@@ -104,15 +104,16 @@ export const services: Service[] = [
       'You feel drained, stuck or carrying something heavy and want gentle support',
       'You would like healing sent to someone you love, near or far',
       'You prefer an approach where no one touches you',
+      'You are looking for something to support the healing of your body as you are experiencing an illness',
     ],
     expect: [
       {
         heading: 'What it is',
-        body: 'Pranic Healing was founded by Master Choa Kok Sui. It is non-denominational and works with the body’s energy, called prana. Stella never touches you during a session.',
+        body: 'Pranic Healing was founded by Master Choa Kok Sui. It is non-denominational and works with the body’s energy called prana. Stella never touches you during a session.',
       },
       {
-        heading: 'In person or at a distance',
-        body: 'Come to a session in Montclair, or receive one wherever you are. Distance sessions do not need you to be present in real time, so they fit around your day.',
+        heading: 'Powerful remote healing',
+        body: 'Healing is effective remotely and you need not be available at the time that healing is shared. In-person healings are honored if requested. Consultations are free.',
       },
       {
         heading: 'Healing for someone else',
@@ -120,7 +121,7 @@ export const services: Service[] = [
       },
       {
         heading: 'Stella’s training',
-        body: 'Stella began studying Pranic Healing in 2017. She is a Certified Pranic Healer, including Advanced Pranic Healing, Pranic Psychotherapy, Pranic Crystal Healing and Pranic Psychic Self-Defense.',
+        body: 'Stella began studying Pranic Healing in 2017. She is a Certified Pranic Healer which includes Advanced Pranic Healing, Pranic Psychotherapy, Pranic Crystal Healing and Pranic Psychic Self-Defense and numerous successful healings.',
       },
     ],
     faqs: [
@@ -130,11 +131,11 @@ export const services: Service[] = [
       },
       {
         q: 'How does a remote session work?',
-        a: 'You send a request and we agree on a time. You do not have to be present in real time. I will walk you through the rest when I reply.',
+        a: 'You send a request and we discuss your condition and needs. You do not have to be present in real time for healings. I will check in with you regularly, and you are always free to contact me with updates or questions.',
       },
       {
         q: 'Is this a substitute for medical or mental health care?',
-        a: `No. ${SUPPORT_LINE}`,
+        a: 'No. Healings work alongside the care you get from your doctor or therapist and are valuable in strengthening and supporting your body and mind.',
       },
     ],
     formService: 'Pranic Healing',
@@ -172,7 +173,7 @@ export const services: Service[] = [
       },
       {
         heading: 'Where we meet',
-        body: 'In person in Montclair, by phone, or online. Choose whatever helps you speak freely.',
+        body: 'In person in Montclair, by phone or online. Choose whatever helps you speak freely.',
       },
     ],
     faqs: [
