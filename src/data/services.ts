@@ -217,7 +217,7 @@ export const services: Service[] = [
       },
       {
         heading: 'Tarot readings',
-        body: 'A reading that changed Stella’s own life led her to study tarot, and that study led to mediumship. If you would like a tarot reading, ask for one in your request.',
+        body: 'A reading that changed Stella’s own life led her to study tarot and that study led to mediumship. If you would like a tarot reading, ask for one in your request.',
       },
       {
         heading: 'Readings for groups and parties',
@@ -273,7 +273,7 @@ export const services: Service[] = [
       },
       {
         heading: 'Where we meet',
-        body: 'In person in Montclair, by phone, or online. Many people find it easier to be at home for this.',
+        body: 'In person in Montclair, NJ USA, by phone or online. Many people find it easier to be at home for this.',
       },
     ],
     faqs: [
