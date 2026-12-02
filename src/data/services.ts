@@ -13,6 +13,8 @@ export type Service = {
   description: string; // meta description
   h1: string;
   intro: string;
+  where?: string; // hero fact card "Where" row; falls back to the shared line
+  forWhoLead?: string; // "Is this for you?" lead; falls back to the shared line
   card: string; // one short paragraph for overview cards
   price: string; // shown on cards, chips and fact cards
   priceNote?: string;
@@ -95,25 +97,26 @@ export const services: Service[] = [
       'No-touch Pranic Healing with certified healer Stella Crispo. In person in Essex County or at a distance. $65, sliding scale.',
     h1: 'Pranic Healing with Stella Crispo.',
     intro:
-      'Pranic Healing is a no-touch energy practice. Stella works with your energy to clear what feels heavy and strengthen what feels depleted. Healings are all remote unless in-person specifically requested.',
+      'Pranic Healing is a no-touch energy healing modality. Stella works with your energy and the divine to clear what feels heavy and strengthen what feels depleted. Healings are all remote unless in-person is specifically requested.',
+    where: 'Free consultations in Montclair, NJ, via phone or remote.',
+    forWhoLead: 'People usually turn to Pranic Healing when:',
     card: 'A no-touch energy practice. It works in person or at a distance, and you do not need to be present in real time.',
     price: '$65',
     priceNote: 'per session, sliding scale available',
     offerPrice: '65',
     forWho: [
-      'You feel drained, stuck or carrying something heavy and want gentle support',
-      'You would like healing sent to someone you love, near or far',
-      'You prefer an approach where no one touches you',
-      'You are looking for something to support the healing of your body as you are experiencing an illness',
+      'You feel drained, stuck or carrying something heavy and need cleansing and support',
+      'You would like healing for someone you love, near or far',
+      'You are looking for something to support the healing of your body in tandem with any conventional physical or psychological care you are receiving',
     ],
     expect: [
       {
         heading: 'What it is',
-        body: 'Pranic Healing was founded by Master Choa Kok Sui. It is non-denominational and works with the body’s energy called prana. Stella never touches you during a session.',
+        body: 'Pranic Healing was founded by Master Choa Kok Sui and is based on the body’s ability to heal itself. It is non-denominational and works with energy called prana.',
       },
       {
         heading: 'Powerful remote healing',
-        body: 'Healing is effective remotely and you need not be available at the time that healing is shared. In-person healings are honored if requested. Consultations are free.',
+        body: 'Healing is highly effective remotely and you need not be available at the time that healing is shared. Consultations are free.',
       },
       {
         heading: 'Healing for someone else',
@@ -121,7 +124,7 @@ export const services: Service[] = [
       },
       {
         heading: 'Stella’s training',
-        body: 'Stella began studying Pranic Healing in 2017. She is a Certified Pranic Healer which includes Advanced Pranic Healing, Pranic Psychotherapy, Pranic Crystal Healing and Pranic Psychic Self-Defense and numerous successful healings.',
+        body: 'Stella began studying Pranic Healing at The Center for Pranic Healing, Lyndhurst, NJ in 2017. She is a Certified Pranic Healer which includes Advanced Pranic Healing, Pranic Psychotherapy, Pranic Crystal Healing and Pranic Psychic Self-Defense. Her numerous successful healings include several “miracle” cases including a young woman’s testimony on the Dr. Oz show after being removed from ventilation with 2 healings and another person’s recovery after also being intubated. He gave his testimony on NJ News.',
       },
     ],
     faqs: [
@@ -131,7 +134,7 @@ export const services: Service[] = [
       },
       {
         q: 'How does a remote session work?',
-        a: 'You send a request and we discuss your condition and needs. You do not have to be present in real time for healings. I will check in with you regularly, and you are always free to contact me with updates or questions.',
+        a: 'You can send a request here and I will follow up to discuss your condition and needs. You do not have to be present in real time for healings. I will check in with you regularly, and I encourage you to contact me with updates or questions.',
       },
       {
         q: 'Is this a substitute for medical or mental health care?',

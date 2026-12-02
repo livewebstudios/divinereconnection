@@ -36,7 +36,7 @@ const facts = isPrayer
     ]
   : [
       { k: 'Price', v: s.priceNote ? `${s.price} ${s.priceNote}` : s.price },
-      { k: 'Where', v: 'Montclair, phone or remote' },
+      { k: 'Where', v: s.where ?? 'Montclair, phone or remote' },
       { k: 'Booking', v: 'By request' },
     ];
 
@@ -90,7 +90,7 @@ const others = services.filter((o) => o.slug !== s.slug && o.door === s.door);
     <div class="wrap fit-grid">
       <div class="fit-who" data-reveal-group>
         <h2 id="fit-title" data-reveal>Is this for you?</h2>
-        <p class="lede" data-reveal>{isPrayer ? 'Prayer is for anyone who needs it.' : 'People usually come to this when one of these feels familiar.'}</p>
+        <p class="lede" data-reveal>{isPrayer ? 'Prayer is for anyone who needs it.' : (s.forWhoLead ?? 'People usually come to this when one of these feels familiar.')}</p>
         <ul class="checks" data-reveal>
           {s.forWho.map((w) => <li>{w}</li>)}
         </ul>
