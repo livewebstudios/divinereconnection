@@ -1,0 +1,70 @@
+---
+// A soft glow panel in the snapshot frame (round 5, Pranic "Is this for you?").
+// Stella's purple energy image is only 225x224, too small to show as a crisp
+// photo, so it is blurred into a field of color: decorative, no alt.
+// One file path and one blur property: when a full-size file arrives, drop it
+// in at the same path and set --glow-blur to 0.
+import { rel } from '../lib/url';
+
+interface Props {
+  src: string; // path under public/, e.g. images/photos/purple-energy.jpg
+  tilt?: -2 | -1.5 | 1.5 | 2;
+}
+const { src, tilt } = Astro.props;
+const u = Astro.url;
+---
+
+<div class="glow" data-tilt={tilt ? String(tilt) : undefined} aria-hidden="true">
+  <div class="glow-img">
+    <img src={rel(src, u)} alt="" width="800" height="1000" loading="lazy" decoding="async" />
+  </div>
+</div>
+
+<style>
+  /* Same paper frame as the snapshot Photo variant */
+  .glow {
+    --glow-blur: 8px;
+    padding: 10px;
+    background: var(--color-white);
+    border-radius: 6px;
+    box-shadow: var(--shadow-paper);
+  }
+  .glow[data-tilt='-2'] {
+    rotate: -2deg;
+  }
+  .glow[data-tilt='-1.5'] {
+    rotate: -1.5deg;
+  }
+  .glow[data-tilt='1.5'] {
+    rotate: 1.5deg;
+  }
+  .glow[data-tilt='2'] {
+    rotate: 2deg;
+  }
+  .glow-img {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 3px;
+    background: var(--color-purple);
+  }
+  .glow-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(var(--glow-blur));
+    transform: scale(1.08);
+  }
+  /* The site's purple, low, so the glow sits in the palette */
+  .glow-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(160deg, var(--color-lavender) 0%, var(--color-purple-deep) 100%);
+    opacity: 0.22;
+  }
+</style>

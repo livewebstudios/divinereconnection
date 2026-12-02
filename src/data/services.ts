@@ -23,8 +23,9 @@ export type Service = {
   expect: { heading: string; body: string }[];
   faqs: Faq[];
   formService: string; // preselected value in the request form
-  photo: string; // base name in public/images/photos/ (480 and 800 wide, 4:5)
-  photoAlt: string;
+  photo?: string; // base name in public/images/photos/ (480 and 800 wide, 4:5)
+  photoAlt?: string;
+  glow?: string; // decorative glow panel in place of the photo (path under public/)
 };
 
 export const SUPPORT_LINE =
@@ -142,8 +143,9 @@ export const services: Service[] = [
       },
     ],
     formService: 'Pranic Healing',
-    photo: 'stella-healing',
-    photoAlt: 'Stella Crispo outdoors with rays of sunlight across the frame.',
+    // Round 5 (Stella, 12-01): her purple energy image replaces stella-healing
+    // here. The stella-healing files stay in the repo, unreferenced.
+    glow: 'images/photos/purple-energy.jpg',
   },
   {
     slug: 'spiritual-guidance',
@@ -176,7 +178,7 @@ export const services: Service[] = [
       },
       {
         heading: 'Where we meet',
-        body: 'In person in Montclair, by phone or online. Choose whatever helps you speak freely.',
+        body: 'Consultations are free in person in Montclair, NJ, by phone or online. Choose whatever helps you speak freely.',
       },
     ],
     faqs: [

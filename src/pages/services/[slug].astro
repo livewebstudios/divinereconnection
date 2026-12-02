@@ -10,6 +10,7 @@ import Faq from '../../components/Faq.astro';
 import Petal from '../../components/Petal.astro';
 import TestimonialNote from '../../components/TestimonialNote.astro';
 import Photo from '../../components/Photo.astro';
+import GlowPanel from '../../components/GlowPanel.astro';
 import { testimonials } from '../../data/testimonials';
 import RequestForm from '../../components/islands/RequestForm';
 import { services, serviceOptions, SUPPORT_LINE, HEALING_NOTE, type Service } from '../../data/services';
@@ -103,15 +104,21 @@ const others = services.filter((o) => o.slug !== s.slug && o.door === s.door);
           )
         }
         <div class="fit-photo" data-reveal>
-          <Photo
-            name={s.photo}
-            widths={[480, 800]}
-            width={800}
-            height={1000}
-            tilt={-2}
-            sizes="(min-width: 400px) 320px, calc(100vw - 4rem)"
-            alt={s.photoAlt}
-          />
+          {s.glow ? (
+            <GlowPanel src={s.glow} tilt={-2} />
+          ) : (
+            s.photo && (
+              <Photo
+                name={s.photo}
+                widths={[480, 800]}
+                width={800}
+                height={1000}
+                tilt={-2}
+                sizes="(min-width: 400px) 320px, calc(100vw - 4rem)"
+                alt={s.photoAlt ?? ''}
+              />
+            )
+          )}
         </div>
       </div>
 
