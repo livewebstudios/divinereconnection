@@ -150,6 +150,17 @@ const u = Astro.url;
     background: var(--color-rose);
     transform: translateY(-2px);
   }
+  /* 960-1119px: the photo column is at its narrowest, and the card would
+     cover the end of the signature. Card slides a little further into the
+     gap and the signature runs slightly smaller (round 5 /layout). */
+  @media (min-width: 960px) and (max-width: 1119px) {
+    .cred {
+      right: -2.5rem;
+    }
+    .sig-over img {
+      width: 38%;
+    }
+  }
   .petal-a {
     position: absolute;
     left: -1.5rem;
