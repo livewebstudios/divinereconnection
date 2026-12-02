@@ -221,8 +221,8 @@ export const services: Service[] = [
         body: 'A reading is a conversation. Stella shares what comes through and you can ask questions as you go. Some readings include messages from loved ones who have passed.',
       },
       {
-        heading: 'Tarot readings',
-        body: 'A reading that changed Stella’s own life led her to study tarot and that study led to mediumship. If you would like a tarot reading, ask for one in your request.',
+        heading: 'Spiritual Readings',
+        body: 'A reading that changed Stella’s own life led her to continue her spiritual studies which in turn strengthened her own connection to the divine. She guides you through any conflicts you are experiencing: physical, emotional and spiritual.',
       },
       {
         heading: 'Readings for groups and parties',
@@ -257,7 +257,7 @@ export const services: Service[] = [
       'Gentle, honest sessions for people missing someone who has passed. $85 a session, in person, by phone or online.',
     h1: 'When you wish you could talk to them one more time.',
     intro:
-      'Grief leaves so much unsaid. In a spiritual communication session, Stella listens for messages from loved ones who have passed and shares what comes through, gently and honestly.',
+      'Grief leaves so much unsaid. In a spiritual communication session, Stella listens for messages from loved ones who have passed and shares what comes through, gently and honestly. Communication with living or passed-on loved ones is available if you wish.',
     card: 'Gentle, honest sessions for people missing someone who has passed.',
     price: '$85',
     priceNote: 'per session',
@@ -278,7 +278,7 @@ export const services: Service[] = [
       },
       {
         heading: 'Where we meet',
-        body: 'In person in Montclair, NJ USA, by phone or online. Many people find it easier to be at home for this.',
+        body: 'In person in Montclair, NJ USA, by phone or online.',
       },
     ],
     faqs: [
