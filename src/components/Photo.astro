@@ -21,7 +21,7 @@ interface Props {
   alt: string;
   sizes: string;
   variant?: 'arch' | 'snapshot' | 'avatar';
-  hue?: boolean;
+  hue?: boolean | 'strong';
   tilt?: -2 | -1.5 | 1.5 | 2; // snapshot only
   eager?: boolean;
   class?: string;
@@ -47,7 +47,7 @@ const largest = ws[ws.length - 1];
 ---
 
 <div class={`photo photo--${variant} ${cls}`} data-tilt={variant === 'snapshot' && tilt ? String(tilt) : undefined}>
-  <div class:list={['photo-img', { 'has-hue': hue }]}>
+  <div class:list={['photo-img', { 'has-hue': hue, 'hue-strong': hue === 'strong' }]}>
     <picture>
       <source type="image/webp" srcset={set('webp')} sizes={sizes} />
       <img
@@ -103,6 +103,13 @@ const largest = ws[ws.length - 1];
   .has-hue::after {
     mix-blend-mode: color;
     opacity: 0.12;
+  }
+  /* A clear violet wash, for photos Stella asked to have a purple hue */
+  .hue-strong::before {
+    opacity: 0.55;
+  }
+  .hue-strong::after {
+    opacity: 0.38;
   }
   /* Overlays passed in the slot sit above the hue */
   .photo-img > :global(:not(picture)) {

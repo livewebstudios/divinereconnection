@@ -9,7 +9,7 @@ export const SITE = {
   email: 'StellaCrispo@divinereconnection.org',
   city: 'Montclair',
   region: 'NJ',
-  area: 'Essex County, NJ',
+  area: 'Montclair, NJ',
   ga4: 'G-XXXXXXXXXX',
 };
 

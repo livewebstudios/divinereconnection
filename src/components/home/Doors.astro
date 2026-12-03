@@ -34,7 +34,7 @@ const u = Astro.url;
           <h3>Someone to pray with you.</h3>
           <p>Send a request for yourself or someone you love, and Stella prays for them personally. You can also pray together by phone.</p>
           <div class="foot">
-            <span class="price"><strong>Sliding scale</strong></span>
+            <span class="price"><strong>Free</strong></span>
             <span class="go">Send a prayer request <span aria-hidden="true">→</span></span>
           </div>
         </div>
@@ -44,7 +44,7 @@ const u = Astro.url;
       <a class="door door-healing" href={rel('services/pranic-healing/', u)} data-reveal data-inview>
         <div class="scene" aria-hidden="true">
           <div class="dist">
-            <span class="place p-a">In Montclair</span>
+            <span class="place p-a">Montclair, NJ</span>
             <svg class="wave" viewBox="0 0 320 90" preserveAspectRatio="none">
               <path id="healpath" d="M8 64C60 64 70 20 120 22s70 46 110 44 64-36 82-40" fill="none" stroke="url(#hg)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 7"></path>
               <defs>
@@ -62,7 +62,7 @@ const u = Astro.url;
         <div class="body">
           <p class="kicker">Pranic Healing</p>
           <h3>Healing, near or far.</h3>
-          <p>A no-touch energy practice. It works in person or at a distance, and a distance session does not need you there in real time.</p>
+          <p>A no-touch energy healing modality. Healings are remote unless in-person is requested, and you do not need to be there in real time.</p>
           <div class="foot">
             <span class="price"><strong>$65</strong> a session · sliding scale</span>
             <span class="go">See how it works <span aria-hidden="true">→</span></span>
@@ -101,7 +101,7 @@ const u = Astro.url;
             </div>
             <div class="ticket t-next">
               <span class="t-k">Your gathering</span>
-              <span class="t-t">Readings for your group, party or podcast.</span>
+              <span class="t-t">Readings for your group or party.</span>
               <span class="t-d">Send your date request.</span>
             </div>
           </div>
@@ -109,7 +109,8 @@ const u = Astro.url;
         <div class="body">
           <p class="kicker">Events</p>
           <h3>Bring Stella to your gathering.</h3>
-          <p>Parties, groups, meetups and podcasts. Send the date and a few details, and Stella will reply with what fits.</p>
+          <p>Parties, groups and meetups. Send the date and a few details, and Stella will reply with what fits.</p>
+          <p class="also">Stella is available for interviews, podcasts and presentations.</p>
           <span class="go">Plan an event <span aria-hidden="true">→</span></span>
         </div>
       </a>
@@ -203,6 +204,15 @@ const u = Astro.url;
     color: var(--color-gray-600);
     margin-bottom: 1.25rem;
     max-width: 46ch;
+  }
+  /* Interviews and podcasts are not readings (Stella, 12-03): their own line,
+     set apart from the gatherings list above it. */
+  .body p.also {
+    margin-top: -0.5rem;
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--color-rose);
+    color: var(--color-ink);
+    font-weight: 600;
   }
   .foot {
     margin-top: auto;

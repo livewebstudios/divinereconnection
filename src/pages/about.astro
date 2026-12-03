@@ -39,10 +39,6 @@ const schema = [
     intro="Stella Crispo is an intuitive healer and reader who believes we are all connected to the divine. This is how she came to the work."
   >
     <Fragment slot="aside">
-      <div class="hero-cred">
-        <p class="hc-k">Certified Pranic Healer</p>
-        <p class="hc-v">Studying since <strong>2017</strong></p>
-      </div>
       <div class="hp"><Petal tone="lavender" size={60} /></div>
     </Fragment>
   </PageHero>
@@ -58,7 +54,7 @@ const schema = [
             height={1050}
             variant="arch"
             sizes="(min-width: 960px) min(420px, 30vw), (min-width: 452px) 420px, calc(100vw - 2rem)"
-            alt="Stella Crispo resting her chin on her hand."
+            alt="Stella Crispo, smiling softly."
           >
             <div class="sig-over"><img src={rel('images/signature-white.svg', u)} alt="" width="473" height="153" loading="lazy" /></div>
           </Photo>
@@ -91,7 +87,7 @@ const schema = [
         <h2 data-reveal>From one reading to many</h2>
         <p data-reveal>
           As her sensitivity to energy grew, so did Stella’s intuition. A reading she received changed her life and propelled her into deeper
-          intuitive connection through tarot and mediumship.
+          intuitive connection through spiritual readings and mediumship.
         </p>
         <p data-reveal>
           Stella’s readings combine intuition, energy, messages from loved ones living and passed and plain conversation. People tell her
@@ -120,27 +116,6 @@ const schema = [
 </Base>
 
 <style>
-  .hero-cred {
-    padding: 1.5rem 1.75rem;
-    border-radius: 22px;
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: var(--shadow-lift);
-    rotate: -3deg;
-  }
-  .hc-k {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--color-purple-deep);
-    margin: 0 0 0.25rem;
-  }
-  .hc-v {
-    margin: 0;
-    color: var(--color-gray-600);
-  }
-  .hc-v strong {
-    color: var(--color-purple-deep);
-  }
   .hp {
     position: absolute;
     right: 10%;

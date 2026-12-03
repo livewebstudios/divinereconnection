@@ -37,7 +37,7 @@ const facts = isPrayer
     ]
   : [
       { k: 'Price', v: s.priceNote ? `${s.price} ${s.priceNote}` : s.price },
-      { k: 'Where', v: s.where ?? 'Montclair, phone or remote' },
+      { k: 'Where', v: s.where ?? 'Montclair, NJ, phone or remote' },
       { k: 'Booking', v: 'By request' },
     ];
 
@@ -49,7 +49,7 @@ const schema = [
     serviceType: s.name,
     description: s.description,
     provider: { '@id': `${SITE.url}/#business` },
-    areaServed: ['Essex County, NJ', 'Remote'],
+    areaServed: ['Montclair, NJ', 'Remote'],
     ...(s.offerPrice
       ? { offers: { '@type': 'Offer', price: s.offerPrice, priceCurrency: 'USD' } }
       : { offers: { '@type': 'Offer', description: s.price } }),
@@ -110,10 +110,11 @@ const others = services.filter((o) => o.slug !== s.slug && o.door === s.door);
             s.photo && (
               <Photo
                 name={s.photo}
-                widths={[480, 800]}
-                width={800}
-                height={1000}
+                widths={s.photoWidths ?? [480, 800]}
+                width={(s.photoWidths ?? [480, 800]).at(-1)}
+                height={Math.round(((s.photoWidths ?? [480, 800]).at(-1) as number) * 1.25)}
                 tilt={-2}
+                hue={s.photoHue ?? true}
                 sizes="(min-width: 400px) 320px, calc(100vw - 4rem)"
                 alt={s.photoAlt ?? ''}
               />

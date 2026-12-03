@@ -25,6 +25,8 @@ export type Service = {
   formService: string; // preselected value in the request form
   photo?: string; // base name in public/images/photos/ (480 and 800 wide, 4:5)
   photoAlt?: string;
+  photoWidths?: number[]; // defaults to [480, 800]; set when the source is smaller
+  photoHue?: 'strong'; // a deeper violet cast (Stella asked for a purple hue)
   glow?: string; // decorative glow panel in place of the photo (path under public/)
 };
 
@@ -49,12 +51,13 @@ export const services: Service[] = [
     door: 'faith',
     title: 'Prayer Requests: Divine ReConnection',
     description:
-      'Send a prayer request for yourself or someone you love. Stella Crispo prays personally with people of every background. Sliding scale.',
+      'Send a prayer request for yourself or someone you love. Stella Crispo prays personally with people of every background. Free.',
     h1: 'Someone to pray with you.',
     intro:
       'When life is heavy, it helps to know someone is praying with you by name. Send a request for yourself or for someone you love, and Stella prays for them personally.',
     card: 'Someone to pray with you, or for someone you love. Send a request and Stella prays personally.',
-    price: 'Sliding scale',
+    price: 'Free',
+    offerPrice: '0',
     forWho: [
       'You are grieving, worried or worn down and would like someone to pray with you',
       'Someone you love is going through a hard season and you want them held in prayer',
@@ -95,13 +98,13 @@ export const services: Service[] = [
     door: 'healing',
     title: 'Pranic Healing in Montclair NJ and Remote Sessions',
     description:
-      'No-touch Pranic Healing with certified healer Stella Crispo. In person in Essex County or at a distance. $65, sliding scale.',
+      'No-touch Pranic Healing with certified healer Stella Crispo. Remote sessions, or in person in Montclair, NJ on request. $65, sliding scale.',
     h1: 'Pranic Healing with Stella Crispo.',
     intro:
       'Pranic Healing is a no-touch energy healing modality. Stella works with your energy and the divine to clear what feels heavy and strengthen what feels depleted. Healings are all remote unless in-person is specifically requested.',
     where: 'Free consultations in Montclair, NJ, via phone or remote.',
     forWhoLead: 'People usually turn to Pranic Healing when:',
-    card: 'A no-touch energy practice. It works in person or at a distance, and you do not need to be present in real time.',
+    card: 'A no-touch energy healing modality. Healings are remote unless in-person is requested, and you do not need to be present in real time.',
     price: '$65',
     priceNote: 'per session, sliding scale available',
     offerPrice: '65',
@@ -125,7 +128,7 @@ export const services: Service[] = [
       },
       {
         heading: 'Stella’s training',
-        body: 'Stella began studying Pranic Healing at The Center for Pranic Healing, Lyndhurst, NJ in 2017. She is a Certified Pranic Healer which includes Advanced Pranic Healing, Pranic Psychotherapy, Pranic Crystal Healing and Pranic Psychic Self-Defense. Her numerous successful healings include several “miracle” cases including a young woman’s testimony on the Dr. Oz show after being removed from ventilation with 2 healings and another person’s recovery after also being intubated. He gave his testimony on NJ News.',
+        body: 'Stella began studying Pranic Healing at The Center for Pranic Healing, Lyndhurst, NJ in 2017. She is a Certified Pranic Healer which includes Advanced Pranic Healing, Pranic Psychotherapy, Pranic Crystal Healing and Pranic Psychic Self-Defense. Her healings include several “miracle” cases. Among them was a young woman who shared her story on the Dr. Oz Show after coming off a ventilator following two healings. Another testimony came from a man who recovered after being intubated and told his story on NJ News.',
       },
     ],
     faqs: [
@@ -157,7 +160,7 @@ export const services: Service[] = [
       'Honest guidance for a decision or a relationship with Stella Crispo. $85 a session, in person, by phone or online.',
     h1: 'Guidance for where you are right now.',
     intro:
-      'A conversation, not a performance. Bring the decision you keep circling, the conflict you cannot settle or the question you have not said out loud yet, and talk it through with Stella.',
+      'A conversation not a performance. Bring the decision you keep circling, the conflict you cannot settle or the question you have not answered yet, and talk it through with Stella.',
     card: 'Honest, caring guidance when you are at a crossroads, facing a decision or just need to talk it through.',
     price: '$85',
     priceNote: 'per session',
@@ -178,7 +181,7 @@ export const services: Service[] = [
       },
       {
         heading: 'Where we meet',
-        body: 'Consultations are free in person in Montclair, NJ, by phone or online. Choose whatever helps you speak freely.',
+        body: 'In person in Montclair, NJ, by phone or online. Choose whatever helps you speak freely.',
       },
     ],
     faqs: [
@@ -192,15 +195,19 @@ export const services: Service[] = [
       },
     ],
     formService: 'Intuitive and Psychic Guidance',
-    photo: 'stella-guidance',
-    photoAlt: 'Stella Crispo with a soft smile.',
+    // Round 6 (Stella, 12-03): the girl reaching for the tree, with a purple hue.
+    // Her file is 484x563, so one 384px width, never upscaled.
+    photo: 'tree-reach',
+    photoAlt: 'A girl reaching up toward the sunlight through the trees.',
+    photoWidths: [384],
+    photoHue: 'strong',
   },
   {
     slug: 'readings',
     nav: 'Readings',
     name: 'Readings',
     door: 'seeker',
-    title: 'Readings with Stella Crispo, Essex County NJ',
+    title: 'Readings with Stella Crispo, Montclair NJ',
     description:
       'Private readings and readings for groups and events with Stella Crispo. $85 a session, in person in Montclair, NJ, or remotely.',
     h1: 'Readings with Stella.',
@@ -212,7 +219,7 @@ export const services: Service[] = [
     offerPrice: '85',
     forWho: [
       'You want a private reading for a question that matters to you',
-      'You would like to explore a tarot reading with someone honest',
+      'You would like to have a reading with someone who is honest',
       'You are planning a party or gathering and want readings for your guests',
     ],
     expect: [
@@ -292,8 +299,9 @@ export const services: Service[] = [
       },
     ],
     formService: 'Spiritual Communication',
-    photo: 'sunset-tall',
-    photoAlt: 'Sunset over the water.',
+    // Round 6 (Stella, 12-03): her purple rose. The sunset stays on the home quote band.
+    photo: 'purple-rose',
+    photoAlt: 'A purple rose in full bloom.',
   },
 ];
 
