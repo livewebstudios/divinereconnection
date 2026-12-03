@@ -110,9 +110,9 @@ const others = services.filter((o) => o.slug !== s.slug && o.door === s.door);
             s.photo && (
               <Photo
                 name={s.photo}
-                widths={s.photoWidths ?? [480, 800]}
-                width={(s.photoWidths ?? [480, 800]).at(-1)}
-                height={Math.round(((s.photoWidths ?? [480, 800]).at(-1) as number) * 1.25)}
+                widths={[480, 800]}
+                width={800}
+                height={1000}
                 tilt={-2}
                 hue={s.photoHue ?? true}
                 sizes="(min-width: 400px) 320px, calc(100vw - 4rem)"

@@ -25,7 +25,6 @@ export type Service = {
   formService: string; // preselected value in the request form
   photo?: string; // base name in public/images/photos/ (480 and 800 wide, 4:5)
   photoAlt?: string;
-  photoWidths?: number[]; // defaults to [480, 800]; set when the source is smaller
   photoHue?: 'strong'; // a deeper violet cast (Stella asked for a purple hue)
   glow?: string; // decorative glow panel in place of the photo (path under public/)
 };
@@ -195,11 +194,9 @@ export const services: Service[] = [
       },
     ],
     formService: 'Intuitive and Psychic Guidance',
-    // Round 6 (Stella, 12-03): the girl reaching for the tree, with a purple hue.
-    // Her file is 484x563, so one 384px width, never upscaled.
-    photo: 'tree-reach',
-    photoAlt: 'A girl reaching up toward the sunlight through the trees.',
-    photoWidths: [384],
+    // Round 6b: full-size reaching-tree original, with a purple hue (Stella, 12-03).
+    photo: 'reaching-tree',
+    photoAlt: 'A woman reaching up toward sunlit branches.',
     photoHue: 'strong',
   },
   {
@@ -299,8 +296,8 @@ export const services: Service[] = [
       },
     ],
     formService: 'Spiritual Communication',
-    // Round 6 (Stella, 12-03): her purple rose. The sunset stays on the home quote band.
-    photo: 'purple-rose',
+    // Round 6b: full-size purple rose original. The sunset stays on the home quote band.
+    photo: 'rose-bloom',
     photoAlt: 'A purple rose in full bloom.',
   },
 ];
