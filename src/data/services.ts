@@ -145,9 +145,10 @@ export const services: Service[] = [
       },
     ],
     formService: 'Pranic Healing',
-    // Round 5 (Stella, 12-01): her purple energy image replaces stella-healing
-    // here. The stella-healing files stay in the repo, unreferenced.
-    glow: 'images/photos/purple-energy.jpg',
+    // Round 6c (12-03): an original Healing Hands image (made to replace
+    // Stella's watermarked stock file) replaces the purple energy glow.
+    photo: 'healing-hands',
+    photoAlt: 'Two open hands holding soft light and sparkles.',
   },
   {
     slug: 'spiritual-guidance',
