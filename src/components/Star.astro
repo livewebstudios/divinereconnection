@@ -5,12 +5,17 @@
 // Twinkle is CSS only: each star gets one of six timings in turn, with
 // different lengths, so no two pulse together. Drift comes from the
 // parent's data-parallax. Reduced motion: still and fully visible.
+// Round 7: `variant` holds the three new stars Stella is choosing from on
+// /stars/ (all in the same 0 0 100 100 box). When she picks, change the
+// default below and every star on the site follows.
+import { STAR_PATHS, type StarVariant } from '../data/stars';
 interface Props {
   size?: number; // px, 28 at most
   tone?: 'lavender' | 'rose' | 'white';
+  variant?: StarVariant;
   class?: string;
 }
-const { size = 16, tone = 'lavender', class: cls = '' } = Astro.props;
+const { size = 16, tone = 'lavender', variant = 'current', class: cls = '' } = Astro.props;
 const g = globalThis as { __drStar?: number };
 g.__drStar = (g.__drStar ?? 0) + 1;
 const timing = (g.__drStar % 6) + 1;
@@ -18,7 +23,7 @@ const px = Math.min(size, 28);
 ---
 
 <svg class={`star star--${tone} tw-${timing} ${cls}`} width={px} height={px} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-  <path d="M50 0Q60 40 100 50Q60 60 50 100Q40 60 0 50Q40 40 50 0Z"></path>
+  <path d={STAR_PATHS[variant]}></path>
 </svg>
 
 <style>

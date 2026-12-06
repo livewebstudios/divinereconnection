@@ -11,10 +11,21 @@ interface Props {
   schema?: Record<string, unknown>[];
   ogImage?: string;
   noindex?: boolean;
+  robots?: string; // full robots value, e.g. "noindex, nofollow"; wins over noindex
+  bare?: boolean; // preview pages: no header, footer, analytics or business JSON-LD
   preloadImage?: string;
 }
 
-const { title, description, schema = [], ogImage = 'images/og-default.jpg', noindex = false, preloadImage } = Astro.props;
+const {
+  title,
+  description,
+  schema = [],
+  ogImage = 'images/og-default.jpg',
+  noindex = false,
+  robots,
+  bare = false,
+  preloadImage,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogAbs = new URL(ogImage, SITE.url + '/').href;
 
@@ -37,7 +48,8 @@ const business = {
   ],
   founder: { '@type': 'Person', name: SITE.owner, jobTitle: 'Certified Pranic Healer' },
 };
-const jsonld = [business, ...schema];
+const jsonld = bare ? schema : [business, ...schema];
+const robotsValue = robots ?? (noindex ? 'noindex' : undefined);
 ---
 
 <!doctype html>
@@ -48,7 +60,7 @@ const jsonld = [business, ...schema];
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {robotsValue && <meta name="robots" content={robotsValue} />}
     <meta name="theme-color" content="#4B2E83" />
     <link rel="icon" type="image/svg+xml" href={rel('favicon.svg', Astro.url)} />
 
@@ -73,27 +85,33 @@ const jsonld = [business, ...schema];
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');
     </script>
 
-    <!-- Google Analytics 4: swap G-XXXXXXXXXX in src/config.ts -->
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}`}></script>
-    <script is:inline define:vars={{ ga4: SITE.ga4 }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', ga4);
-    </script>
+    {
+      !bare && (
+        <Fragment>
+          {/* Google Analytics 4: swap G-XXXXXXXXXX in src/config.ts */}
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}`} />
+          <script is:inline define:vars={{ ga4: SITE.ga4 }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', ga4);
+          </script>
+        </Fragment>
+      )
+    }
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+    {jsonld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    {!bare && <Header />}
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
     <script>
       import '../scripts/motion';
       import '../scripts/ocean';

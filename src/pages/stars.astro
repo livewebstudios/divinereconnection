@@ -1,0 +1,152 @@
+---
+// Star preview for Stella (round 7, her 12-05 item 7). Not linked anywhere,
+// noindex/nofollow, disallowed in robots.txt and left out of the sitemap.
+// For "Current" and each option: the header wordmark at its real header size,
+// the footer lockup on the footer's deep purple, and the floating stars
+// twinkling over the water. Labels only, nothing else on the page.
+// Current shows the live files as they are: the header PNG (which has the
+// star) and the footer lockup (which has no star today).
+import Base from '../layouts/Base.astro';
+import Ocean from '../components/Ocean.astro';
+import Star from '../components/Star.astro';
+import type { StarVariant } from '../data/stars';
+import { rel } from '../lib/url';
+
+const u = Astro.url;
+// viewBox widths, so every wordmark and lockup keeps the live letter height
+const HEADER_W = 1333.3; // logoRGB.png (2400 x 142) in the same units
+const LOCKUP_W = 1026.9; // lockup-white.svg
+const rows: { label: string; variant: StarVariant; wordmark: string; lockup: string; ww: number; lw: number; wh: number; lh: number }[] = [
+  { label: 'Current', variant: 'current', wordmark: 'images/logoRGB.png', lockup: 'images/lockup-white.svg', ww: 1333.3, lw: 1026.9, wh: 142, lh: 173 },
+  { label: 'Option 1', variant: 'opt1', wordmark: 'images/stars/wordmark-opt1-deep-purple.svg', lockup: 'images/stars/lockup-opt1-white.svg', ww: 1333.6, lw: 1060.6, wh: 79, lh: 173 },
+  { label: 'Option 2', variant: 'opt2', wordmark: 'images/stars/wordmark-opt2-deep-purple.svg', lockup: 'images/stars/lockup-opt2-white.svg', ww: 1352.1, lw: 1079.8, wh: 79, lh: 173 },
+  { label: 'Option 3', variant: 'opt3', wordmark: 'images/stars/wordmark-opt3-deep-purple.svg', lockup: 'images/stars/lockup-opt3-white.svg', ww: 1349.3, lw: 1077.0, wh: 79, lh: 173 },
+];
+// the floating stars, as they are used around the site
+const floats: { size: number; tone: 'lavender' | 'rose' | 'white' }[] = [
+  { size: 22, tone: 'lavender' },
+  { size: 12, tone: 'rose' },
+  { size: 16, tone: 'white' },
+  { size: 28, tone: 'lavender' },
+  { size: 10, tone: 'white' },
+  { size: 18, tone: 'rose' },
+  { size: 14, tone: 'lavender' },
+  { size: 24, tone: 'white' },
+];
+---
+
+<Base title="Stars: Divine ReConnection" description="Star options for the Divine ReConnection logo." robots="noindex, nofollow" bare>
+  <div class="page">
+    {
+      rows.map((r) => (
+        <section class="opt" aria-labelledby={`l-${r.variant}`}>
+          <h2 id={`l-${r.variant}`}>{r.label}</h2>
+          <div class="panel header-panel">
+            <img
+              class="wm"
+              style={`--r:${(r.ww / HEADER_W).toFixed(4)}`}
+              src={rel(r.wordmark, u)}
+              alt={`Divine ReConnection, ${r.label.toLowerCase()}`}
+              width={r.ww.toFixed(0)}
+              height={r.wh}
+            />
+          </div>
+          <div class="panel footer-panel">
+            <img
+              class="lk"
+              style={`--r:${(r.lw / LOCKUP_W).toFixed(4)}`}
+              src={rel(r.lockup, u)}
+              alt={`Stella Crispo, Divine ReConnection, ${r.label.toLowerCase()}`}
+              width={r.lw.toFixed(0)}
+              height={r.lh}
+            />
+          </div>
+          <div class="panel water">
+            <Ocean horizon={0.62} horizonMobile={0.58} showToggle={false} />
+            <div class="floats" aria-hidden="true">
+              {floats.map((f, i) => (
+                <span class={`f f-${i}`}>
+                  <Star size={f.size} tone={f.tone} variant={r.variant} />
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .page {
+    width: min(100% - 2 * var(--gutter), 1100px);
+    margin: 0 auto;
+    padding: clamp(2rem, 1rem + 3vw, 4rem) 0;
+    display: grid;
+    gap: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  .opt {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .opt h2 {
+    font-size: var(--step-2);
+    margin: 0 0 0.25rem;
+  }
+  .panel {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+  /* Header: white bar, wordmark at the live header size (430px wide on
+     desktop, the space the bar leaves beside the menu button on phones). */
+  .header-panel {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+  }
+  .wm {
+    width: calc(min(430px, 100vw - 136px) * var(--r));
+    max-width: 100%;
+    height: auto;
+  }
+  /* Footer: the footer card's own background, lockup at the live footer size. */
+  .footer-panel {
+    padding: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1.5rem, 1rem + 3vw, 3rem);
+    background:
+      radial-gradient(120% 80% at 85% 0%, rgba(173, 147, 196, 0.35), transparent 60%),
+      radial-gradient(80% 60% at 0% 100%, rgba(107, 79, 160, 0.55), transparent 70%),
+      var(--color-purple-deep);
+  }
+  .lk {
+    display: block;
+    width: calc(clamp(226px, 26vw, 347px) * var(--r));
+    max-width: 100%;
+    height: auto;
+  }
+  /* Water: the ocean from the page heroes, with the stars in the sky above it. */
+  .water {
+    height: clamp(180px, 20vw, 240px);
+    isolation: isolate;
+  }
+  .floats {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .f {
+    position: absolute;
+  }
+  /* Lavender and rose in the sky, white over the water, as on the site */
+  .f-0 { left: 7%; top: 18%; }
+  .f-1 { left: 19%; top: 30%; }
+  .f-2 { left: 30%; top: 62%; }
+  .f-3 { left: 44%; top: 16%; }
+  .f-4 { left: 57%; top: 76%; }
+  .f-5 { left: 67%; top: 24%; }
+  .f-6 { left: 79%; top: 12%; }
+  .f-7 { left: 89%; top: 58%; }
+</style>
