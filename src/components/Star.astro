@@ -1,13 +1,12 @@
 ---
-// A four-point star with concave sides, the same star as the one between
-// the words in the header wordmark (Stella's logo). Round 3: stars join the
-// petals as the second floating motif (Stella, 11-23).
+// The star between the words in Stella's logo, used as a floating motif.
+// Round 3: stars join the petals as the second floating motif (Stella, 11-23).
 // Twinkle is CSS only: each star gets one of six timings in turn, with
 // different lengths, so no two pulse together. Drift comes from the
 // parent's data-parallax. Reduced motion: still and fully visible.
-// Round 7: `variant` holds the three new stars Stella is choosing from on
-// /stars/ (all in the same 0 0 100 100 box). When she picks, change the
-// default below and every star on the site follows.
+// Round 7: `variant` holds the stars from the /stars/ preview (all in the
+// same 0 0 100 100 box). Option 3, the starburst, is the pick: it is the
+// default, so every star on the site and in the logo files matches.
 import { STAR_PATHS, type StarVariant } from '../data/stars';
 interface Props {
   size?: number; // px, 28 at most
@@ -15,7 +14,7 @@ interface Props {
   variant?: StarVariant;
   class?: string;
 }
-const { size = 16, tone = 'lavender', variant = 'current', class: cls = '' } = Astro.props;
+const { size = 16, tone = 'lavender', variant = 'opt3', class: cls = '' } = Astro.props;
 const g = globalThis as { __drStar?: number };
 g.__drStar = (g.__drStar ?? 0) + 1;
 const timing = (g.__drStar % 6) + 1;

@@ -4,8 +4,9 @@
 // For "Current" and each option: the header wordmark at its real header size,
 // the footer lockup on the footer's deep purple, and the floating stars
 // twinkling over the water. Labels only, nothing else on the page.
-// Current shows the live files as they are: the header PNG (which has the
-// star) and the footer lockup (which has no star today).
+// Option 3 is the pick and is now live. "Previous" shows the logo files as
+// they were before it: the header PNG (old star) and the footer lockup
+// (no star), archived in images/stars/.
 import Base from '../layouts/Base.astro';
 import Ocean from '../components/Ocean.astro';
 import Star from '../components/Star.astro';
@@ -14,10 +15,10 @@ import { rel } from '../lib/url';
 
 const u = Astro.url;
 // viewBox widths, so every wordmark and lockup keeps the live letter height
-const HEADER_W = 1333.3; // logoRGB.png (2400 x 142) in the same units
-const LOCKUP_W = 1026.9; // lockup-white.svg
+const HEADER_W = 1333.3; // the previous logoRGB.png (2400 x 142) in the same units
+const LOCKUP_W = 1026.9; // the previous lockup-white.svg
 const rows: { label: string; variant: StarVariant; wordmark: string; lockup: string; ww: number; lw: number; wh: number; lh: number }[] = [
-  { label: 'Current', variant: 'current', wordmark: 'images/logoRGB.png', lockup: 'images/lockup-white.svg', ww: 1333.3, lw: 1026.9, wh: 142, lh: 173 },
+  { label: 'Previous', variant: 'current', wordmark: 'images/stars/wordmark-previous.png', lockup: 'images/stars/lockup-previous-white.svg', ww: 1333.3, lw: 1026.9, wh: 142, lh: 173 },
   { label: 'Option 1', variant: 'opt1', wordmark: 'images/stars/wordmark-opt1-deep-purple.svg', lockup: 'images/stars/lockup-opt1-white.svg', ww: 1333.6, lw: 1060.6, wh: 79, lh: 173 },
   { label: 'Option 2', variant: 'opt2', wordmark: 'images/stars/wordmark-opt2-deep-purple.svg', lockup: 'images/stars/lockup-opt2-white.svg', ww: 1352.1, lw: 1079.8, wh: 79, lh: 173 },
   { label: 'Option 3', variant: 'opt3', wordmark: 'images/stars/wordmark-opt3-deep-purple.svg', lockup: 'images/stars/lockup-opt3-white.svg', ww: 1349.3, lw: 1077.0, wh: 79, lh: 173 },
