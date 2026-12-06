@@ -14,6 +14,11 @@ export default function MobileNav({ links, services, phone, phoneHref, cta }: Pr
 
   useEffect(() => {
     document.documentElement.classList.toggle('nav-open', open);
+    // While the sheet is open, the page behind it is out of the tab order,
+    // so keyboard focus stays in the menu.
+    document.querySelectorAll<HTMLElement>('.skip-link, main, .site-footer').forEach((el) => {
+      el.inert = open;
+    });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false);

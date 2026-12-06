@@ -80,8 +80,11 @@
   border-left: 2px solid var(--color-lavender-mist);
 }
 .mn-sub a {
-  display: block;
-  padding: 0.45rem 0.25rem;
+  /* 44px rows: a full thumb target for each service */
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.1em;
