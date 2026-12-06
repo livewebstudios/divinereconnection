@@ -8,11 +8,18 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const spring = { type: 'spring' as const, stiffness: 90, damping: 18, mass: 0.9 };
 
 // After a reveal finishes, hand the element back to CSS so hover transforms work.
+// Motion writes its final frame inline after the promise resolves, so the clear
+// waits two frames (round 7 /animate: cards that reveal themselves, like the
+// Doors and the Pranic band, kept translateY(0px) and never lifted on hover).
 function settle(el: Element) {
   return () => {
     el.classList.add('revealed');
-    (el as HTMLElement).style.transform = '';
-    (el as HTMLElement).style.opacity = '';
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        (el as HTMLElement).style.removeProperty('transform');
+        (el as HTMLElement).style.removeProperty('opacity');
+      }),
+    );
   };
 }
 

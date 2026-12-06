@@ -240,7 +240,7 @@ const schema = [
     width: 360px;
     height: 360px;
     border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--color-lavender) 45%, transparent), transparent 70%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-lavender) 32%, transparent), transparent 70%);
     transition: transform 0.8s var(--ease-out);
   }
   .pranic:hover .p-glow {
@@ -265,8 +265,9 @@ const schema = [
     padding-top: 1.25rem;
     border-top: 1px dashed color-mix(in srgb, var(--color-white) 30%, transparent);
   }
+  /* on-dark, not -muted: the glow sits behind it on desktop (round 7 /colorize) */
   .p-price {
-    color: var(--color-on-dark-muted);
+    color: var(--color-on-dark);
   }
   .p-price strong {
     font-family: var(--font-display);
