@@ -65,7 +65,10 @@ const year = new Date().getFullYear();
       <nav class="col" aria-label="Services">
         <p class="col-title">Services</p>
         <ul class="caps">
-          {services.map((s) => <li><a href={rel(`services/${s.slug}/`, u)}>{s.nav}</a></li>)}
+          {/* Round 7: Pranic Healing last, as in the main nav */}
+          {[...services.filter((s) => s.slug !== 'pranic-healing'), ...services.filter((s) => s.slug === 'pranic-healing')].map((s) => (
+            <li><a href={rel(`services/${s.slug}/`, u)}>{s.nav}</a></li>
+          ))}
         </ul>
       </nav>
       <nav class="col" aria-label="Footer">

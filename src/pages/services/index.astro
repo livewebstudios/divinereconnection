@@ -1,7 +1,9 @@
 ---
-// Services overview. Five cards in the handoff's order, then the practical
-// details and the request form together, so someone comparing services can
-// act without another click.
+// Services overview. Four cards in the handoff's order, then Pranic Healing
+// in its own band below them (round 7, Stella 12-05: it is its own tab now,
+// so fewer choices sit in one place), then the practical details and the
+// request form together, so someone comparing services can act without
+// another click. The ItemList JSON-LD still lists all five.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import FactCard from '../../components/FactCard.astro';
@@ -11,6 +13,9 @@ import { SITE, FORMS } from '../../config';
 import { rel } from '../../lib/url';
 
 const u = Astro.url;
+const PRANIC = 'pranic-healing';
+const grid = services.filter((s) => s.slug !== PRANIC);
+const pranic = services.find((s) => s.slug === PRANIC)!;
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -56,7 +61,7 @@ const schema = [
     <div class="wrap">
       <ul class="cards" data-reveal-group>
         {
-          services.map((s, i) => (
+          grid.map((s, i) => (
             <li class={`c c-${i}`} data-reveal>
               <a href={rel(`services/${s.slug}/`, u)}>
                 <span class="c-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -75,6 +80,18 @@ const schema = [
           ))
         }
       </ul>
+
+      <a class="pranic" href={rel(`services/${pranic.slug}/`, u)} data-reveal>
+        <span class="p-glow" aria-hidden="true"></span>
+        <div class="p-main">
+          <h2>{pranic.name}</h2>
+          <p>{pranic.card}</p>
+        </div>
+        <div class="p-side">
+          <span class="p-price"><strong>{pranic.price}</strong>, sliding scale</span>
+          <span class="p-go">{pranic.nav} <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -109,20 +126,7 @@ const schema = [
       grid-template-columns: repeat(2, 1fr);
     }
   }
-  @media (min-width: 1080px) {
-    .cards {
-      grid-template-columns: repeat(6, 1fr);
-    }
-    .c-0,
-    .c-1 {
-      grid-column: span 3;
-    }
-    .c-2,
-    .c-3,
-    .c-4 {
-      grid-column: span 2;
-    }
-  }
+
   .c a {
     position: relative;
     display: flex;
@@ -205,6 +209,99 @@ const schema = [
   }
   .c a:hover .c-go span {
     transform: translateX(4px);
+  }
+
+  /* Pranic Healing, set apart (round 7): the same rounded card language,
+     full width and in the deep purple, so it reads as its own path. */
+  .pranic {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+    padding: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border-radius: 28px;
+    background: linear-gradient(135deg, var(--color-purple-ink), var(--color-purple-deep));
+    color: var(--color-white);
+    text-decoration: none;
+    box-shadow: var(--shadow-lift);
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+  }
+  .pranic:hover {
+    transform: translateY(-6px);
+    color: var(--color-white);
+  }
+  .p-glow {
+    position: absolute;
+    z-index: -1;
+    right: -80px;
+    top: -120px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-lavender) 45%, transparent), transparent 70%);
+    transition: transform 0.8s var(--ease-out);
+  }
+  .pranic:hover .p-glow {
+    transform: scale(1.3);
+  }
+  .p-main h2 {
+    font-size: var(--step-3);
+    color: var(--color-white);
+    margin-bottom: 0.75rem;
+  }
+  .p-main p {
+    max-width: 56ch;
+    color: var(--color-on-dark-muted);
+    margin: 0;
+  }
+  .p-side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed color-mix(in srgb, var(--color-white) 30%, transparent);
+  }
+  .p-price {
+    color: var(--color-on-dark-muted);
+  }
+  .p-price strong {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--color-white);
+  }
+  .p-go {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-white);
+    border-bottom: 1px solid var(--color-lavender);
+    padding-bottom: 2px;
+  }
+  .p-go span {
+    display: inline-block;
+    transition: transform 0.35s var(--ease-out);
+  }
+  .pranic:hover .p-go span {
+    transform: translateX(4px);
+  }
+  @media (min-width: 960px) {
+    .pranic {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 3rem;
+    }
+    .p-side {
+      flex-direction: column;
+      align-items: flex-end;
+      padding: 0 0 0 3rem;
+      border-top: 0;
+      border-left: 1px dashed color-mix(in srgb, var(--color-white) 30%, transparent);
+    }
   }
 
   .request {

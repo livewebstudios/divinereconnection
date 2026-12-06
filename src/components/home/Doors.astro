@@ -4,7 +4,8 @@
 // scene of what that door actually is, the way the reference template puts
 // working product UI inside its feature cards. Prices sit on the three
 // service cards, because price is the question people ask next.
-// Every card is one whole link.
+// Every card is one whole link. Round 7: Pranic Healing is the last door,
+// after Events, matching its place as the last tab in the nav.
 import { rel } from '../../lib/url';
 const u = Astro.url;
 ---
@@ -36,36 +37,6 @@ const u = Astro.url;
           <div class="foot">
             <span class="price"><strong>Free</strong></span>
             <span class="go">Send a prayer request <span aria-hidden="true">→</span></span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Healing -->
-      <a class="door door-healing" href={rel('services/pranic-healing/', u)} data-reveal data-inview>
-        <div class="scene" aria-hidden="true">
-          <div class="dist">
-            <span class="place p-a">Montclair, NJ</span>
-            <svg class="wave" viewBox="0 0 320 90" preserveAspectRatio="none">
-              <path id="healpath" d="M8 64C60 64 70 20 120 22s70 46 110 44 64-36 82-40" fill="none" stroke="url(#hg)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 7"></path>
-              <defs>
-                <linearGradient id="hg" x1="0" x2="1">
-                  <stop offset="0" stop-color="#AD93C4"></stop>
-                  <stop offset="1" stop-color="#4B2E83"></stop>
-                </linearGradient>
-              </defs>
-            </svg>
-            <span class="pulse"></span>
-            <span class="place p-b">Wherever you are</span>
-          </div>
-          <span class="chip notouch">No touch</span>
-        </div>
-        <div class="body">
-          <p class="kicker">Pranic Healing</p>
-          <h3>Healing, near or far.</h3>
-          <p>A no-touch energy healing modality. Healings are remote unless in-person is requested, and you do not need to be there in real time.</p>
-          <div class="foot">
-            <span class="price"><strong>$65</strong> a session · sliding scale</span>
-            <span class="go">See how it works <span aria-hidden="true">→</span></span>
           </div>
         </div>
       </a>
@@ -114,6 +85,36 @@ const u = Astro.url;
           <span class="go">Plan an event <span aria-hidden="true">→</span></span>
         </div>
       </a>
+
+      <!-- Healing -->
+      <a class="door door-healing" href={rel('services/pranic-healing/', u)} data-reveal data-inview>
+        <div class="scene" aria-hidden="true">
+          <div class="dist">
+            <span class="place p-a">Montclair, NJ</span>
+            <svg class="wave" viewBox="0 0 320 90" preserveAspectRatio="none">
+              <path id="healpath" d="M8 64C60 64 70 20 120 22s70 46 110 44 64-36 82-40" fill="none" stroke="url(#hg)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 7"></path>
+              <defs>
+                <linearGradient id="hg" x1="0" x2="1">
+                  <stop offset="0" stop-color="#AD93C4"></stop>
+                  <stop offset="1" stop-color="#4B2E83"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="pulse"></span>
+            <span class="place p-b">Wherever you are</span>
+          </div>
+          <span class="chip notouch">No touch</span>
+        </div>
+        <div class="body">
+          <p class="kicker">Pranic Healing</p>
+          <h3>Healing, near or far.</h3>
+          <p>A no-touch energy healing modality. Healings are remote unless in-person is requested, and you do not need to be there in real time.</p>
+          <div class="foot">
+            <span class="price"><strong>$65</strong> a session · sliding scale</span>
+            <span class="go">See how it works <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -132,16 +133,18 @@ const u = Astro.url;
     .grid {
       grid-template-columns: repeat(12, 1fr);
     }
+    /* Round 7 order: Prayer, Guidance, Events, Pranic Healing (last, its own
+       tab now). Spans keep the 7/5 then 5/7 zigzag. */
     .door-prayer {
       grid-column: span 7;
-    }
-    .door-healing {
-      grid-column: span 5;
     }
     .door-guidance {
       grid-column: span 5;
     }
     .door-events {
+      grid-column: span 5;
+    }
+    .door-healing {
       grid-column: span 7;
     }
   }

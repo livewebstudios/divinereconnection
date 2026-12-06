@@ -9,6 +9,14 @@ import { services } from '../data/services';
 import MobileNav from './islands/MobileNav';
 
 const u = Astro.url;
+// Round 7 (Stella, 12-05): Pranic Healing is its own last tab, so the
+// Services dropdown holds four choices instead of five. It stays in
+// services.ts (the /services/ list, JSON-LD and footer still use it).
+const PRANIC = 'pranic-healing';
+const menuServices = services.filter((s) => s.slug !== PRANIC);
+// On the Pranic page only its own tab is current, not Services as well.
+const current = (href: string) =>
+  href === 'services/' ? isCurrent(href, u) && !isCurrent(`services/${PRANIC}/`, u) : isCurrent(href, u);
 const links = [
   { label: 'Home', href: '' },
   { label: 'About', href: 'about/' },
@@ -17,16 +25,16 @@ const links = [
   { label: 'Events', href: 'events/' },
   { label: 'Blog', href: 'blog/' },
   { label: 'Contact', href: 'contact/' },
+  { label: 'Pranic Healing', href: `services/${PRANIC}/` },
 ];
 const blurbs: Record<string, string> = {
   prayer: 'Someone to pray with you',
-  'pranic-healing': 'No-touch energy healing, near or far',
   'spiritual-guidance': 'A conversation for a crossroads',
   readings: 'Private readings and gatherings',
   'spiritual-communication': 'For when you are missing someone',
 };
-const mobileLinks = links.map((l) => ({ label: l.label, href: rel(l.href, u), current: isCurrent(l.href, u) }));
-const mobileServices = services.map((s) => ({ label: s.nav, href: rel(`services/${s.slug}/`, u) }));
+const mobileLinks = links.map((l) => ({ label: l.label, href: rel(l.href, u), current: current(l.href) }));
+const mobileServices = menuServices.map((s) => ({ label: s.nav, href: rel(`services/${s.slug}/`, u) }));
 ---
 
 <header class="site-header" data-header>
@@ -41,7 +49,7 @@ const mobileServices = services.map((s) => ({ label: s.nav, href: rel(`services/
           links.map((l) =>
             l.children ? (
               <li class="has-menu" data-menu>
-                <a href={rel(l.href, u)} aria-current={isCurrent(l.href, u) ? 'page' : undefined}>
+                <a href={rel(l.href, u)} aria-current={current(l.href) ? 'page' : undefined}>
                   {l.label}
                 </a>
                 <button class="menu-toggle" aria-expanded="false" aria-controls="services-menu" data-menu-toggle>
@@ -52,7 +60,7 @@ const mobileServices = services.map((s) => ({ label: s.nav, href: rel(`services/
                 </button>
                 <div class="menu" id="services-menu">
                   <ul>
-                    {services.map((s) => (
+                    {menuServices.map((s) => (
                       <li>
                         <a href={rel(`services/${s.slug}/`, u)}>
                           <span class="m-name">{s.nav}</span>
@@ -66,7 +74,7 @@ const mobileServices = services.map((s) => ({ label: s.nav, href: rel(`services/
               </li>
             ) : (
               <li>
-                <a href={rel(l.href, u)} aria-current={isCurrent(l.href, u) ? 'page' : undefined}>
+                <a href={rel(l.href, u)} aria-current={current(l.href) ? 'page' : undefined}>
                   {l.label}
                 </a>
               </li>
@@ -164,9 +172,11 @@ const mobileServices = services.map((s) => ({ label: s.nav, href: rel(`services/
     display: none;
     flex: none;
   }
+  /* Eight links since round 7: gap, padding and tracking are tightened
+     (0.15rem / 0.6rem / 0.1em before) so the wordmark keeps its size. */
   .primary > ul {
     display: flex;
-    gap: 0.15rem;
+    gap: 0.05rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -178,11 +188,12 @@ const mobileServices = services.map((s) => ({ label: s.nav, href: rel(`services/
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding: 0 0.6rem;
+    padding: 0 0.45rem;
     border-radius: 10px;
     font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
     text-transform: uppercase;
     text-decoration: none;
     color: var(--color-ink);
@@ -320,11 +331,15 @@ const mobileServices = services.map((s) => ({ label: s.nav, href: rel(`services/
       height: 66px;
     }
   }
-  /* Full nav from 1200px: below that the wordmark and seven links
-     cannot share the bar with a readable wordmark. */
+  /* Full nav from 1200px: below that the wordmark and eight links
+     cannot share the bar with a readable wordmark. The empty actions slot
+     (mobile menu only) gives its flex gap back to the wordmark. */
   @media (min-width: 1200px) {
     .primary {
       display: block;
+    }
+    .actions {
+      display: none;
     }
   }
 </style>
