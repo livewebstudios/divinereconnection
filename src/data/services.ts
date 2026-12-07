@@ -115,7 +115,7 @@ export const services: Service[] = [
     expect: [
       {
         heading: 'What it is',
-        body: 'Pranic Healing was founded by Master Choa Kok Sui and is based on the body’s ability to heal itself. It is non-denominational and works with energy called prana.',
+        body: 'Pranic Healing was founded by Master Choa Kok Sui and is based on the body’s ability to heal itself. It is non-denominational and works with energy or “prana.” Pranic Healing is both gentle and powerful helping to heal simple ailments such as headaches and cuts to complex conditions such as diabetes, cardiovascular issues and kidney disease. It is also effective for psychological and emotional obstacles such as depression, anxiety and addiction. Do not hesitate to contact Stella for more information and a free consultation.',
       },
       {
         heading: 'Powerful remote healing',
@@ -174,10 +174,6 @@ export const services: Service[] = [
       {
         heading: 'A real conversation',
         body: 'Stella shares what she senses and you can ask questions along the way. Life path, decisions, conflict, or just talking things through.',
-      },
-      {
-        heading: 'Cards only if you want them',
-        body: 'Some people like to use cards during guidance. If you would rather not, the session is conversation from start to finish.',
       },
       {
         heading: 'Where we meet',
