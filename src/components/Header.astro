@@ -40,7 +40,7 @@ const mobileServices = menuServices.map((s) => ({ label: s.nav, href: rel(`servi
 <header class="site-header" data-header>
   <div class="bar">
     <a class="brand" href={rel('', u)}>
-      <img src={rel('images/logoRGB.png', u)} alt="Divine ReConnection" width="2429" height="142" />
+      <img src={rel('images/logoRGB.png', u)} alt="Divine ReConnection" width="2456" height="142" />
     </a>
 
     <nav class="primary" aria-label="Main">
@@ -154,10 +154,10 @@ const mobileServices = menuServices.map((s) => ({ label: s.nav, href: rel(`servi
   /* Star wordmark (about 17:1, wide tracking; small caps since round 3). It takes whatever room the
      nav and button leave, up to 430px, so it is as large as the bar allows
      at every width without the bar getting taller. */
-  /* 435px since the round 7 starburst: the same letter height as the old
-     430px logo, which was 29px narrower. */
+  /* 435px since the round 7 starburst, 440px since round 8's bigger star
+     (file 2429 to 2456px): the same letter height as the old 430px logo. */
   .brand {
-    flex: 0 1 435px;
+    flex: 0 1 440px;
     min-width: 0;
     display: flex;
     align-items: center;
@@ -166,7 +166,7 @@ const mobileServices = menuServices.map((s) => ({ label: s.nav, href: rel(`servi
   }
   .brand img {
     width: 100%;
-    max-width: 435px;
+    max-width: 440px;
     height: auto;
   }
 

@@ -48,7 +48,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [
     react(),
-    sitemap({ filter: (page) => !page.includes('/admin/') && !page.includes('/404') && !page.includes('/stars/') }),
+    sitemap({ filter: (page) => !page.includes('/admin/') && !page.includes('/404') }),
     relativePaths(),
   ],
   vite: {

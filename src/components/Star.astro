@@ -4,17 +4,17 @@
 // Twinkle is CSS only: each star gets one of six timings in turn, with
 // different lengths, so no two pulse together. Drift comes from the
 // parent's data-parallax. Reduced motion: still and fully visible.
-// Round 7: `variant` holds the stars from the /stars/ preview (all in the
-// same 0 0 100 100 box). Option 3, the starburst, is the pick: it is the
-// default, so every star on the site and in the logo files matches.
-import { STAR_PATHS, type StarVariant } from '../data/stars';
+// Round 7: the starburst (eight fine tapered rays, four long and four short,
+// around a small round centre) won the /stars/ preview. Round 8: the preview
+// is retired, so it is the only shape. The same path is in every logo file.
 interface Props {
   size?: number; // px, 28 at most
   tone?: 'lavender' | 'rose' | 'white';
-  variant?: StarVariant;
   class?: string;
 }
-const { size = 16, tone = 'lavender', variant = 'opt3', class: cls = '' } = Astro.props;
+const STARBURST =
+  'M45.2 50Q48.8 32.5 49.1 1.8C49.1 -0.54 50.9 -0.54 50.9 1.8Q51.2 32.5 54.8 50ZM47.45 47.45Q57.04 41.69 70.33 28.61C71.71 27.23 72.77 28.29 71.39 29.67Q58.31 42.96 52.55 52.55ZM50 45.2Q67.5 48.8 98.2 49.1C100.54 49.1 100.54 50.9 98.2 50.9Q67.5 51.2 50 54.8ZM52.55 47.45Q58.31 57.04 71.39 70.33C72.77 71.71 71.71 72.77 70.33 71.39Q57.04 58.31 47.45 52.55ZM54.8 50Q51.2 67.5 50.9 98.2C50.9 100.54 49.1 100.54 49.1 98.2Q48.8 67.5 45.2 50ZM52.55 52.55Q42.96 58.31 29.67 71.39C28.29 72.77 27.23 71.71 28.61 70.33Q41.69 57.04 47.45 47.45ZM50 54.8Q32.5 51.2 1.8 50.9C-0.54 50.9 -0.54 49.1 1.8 49.1Q32.5 48.8 50 45.2ZM47.45 52.55Q41.69 42.96 28.61 29.67C27.23 28.29 28.29 27.23 29.67 28.61Q42.96 41.69 52.55 47.45ZM41.8 50A8.2 8.2 0 1 1 58.2 50A8.2 8.2 0 1 1 41.8 50Z';
+const { size = 16, tone = 'lavender', class: cls = '' } = Astro.props;
 const g = globalThis as { __drStar?: number };
 g.__drStar = (g.__drStar ?? 0) + 1;
 const timing = (g.__drStar % 6) + 1;
@@ -22,7 +22,7 @@ const px = Math.min(size, 28);
 ---
 
 <svg class={`star star--${tone} tw-${timing} ${cls}`} width={px} height={px} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-  <path d={STAR_PATHS[variant]}></path>
+  <path d={STARBURST}></path>
 </svg>
 
 <style>

@@ -38,7 +38,8 @@ const business = {
   telephone: '+1-973-615-7281',
   email: SITE.email,
   image: new URL('images/logoRGB.png', SITE.url + '/').href,
-  logo: new URL('images/logoRGB.png', SITE.url + '/').href,
+  // Round 8: an ImageObject, so the logo's pixel size travels with it.
+  logo: { '@type': 'ImageObject', url: new URL('images/logoRGB.png', SITE.url + '/').href, width: 2456, height: 142 },
   description:
     'Prayer, Pranic Healing and spiritual guidance with Stella Crispo. In person in Montclair, NJ, or remotely from anywhere.',
   address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'US' },

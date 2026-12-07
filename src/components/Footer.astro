@@ -26,8 +26,8 @@ const year = new Date().getFullYear();
     <div class="top">
       <div class="invite">
         <picture class="lockup">
-          <source media="(max-width: 640px)" srcset={rel('images/lockup-mobile-white.svg', u)} width="1105" height="207" />
-          <img src={rel('images/lockup-white.svg', u)} alt="Stella Crispo, Divine ReConnection" width="1077" height="173" loading="lazy" />
+          <source media="(max-width: 640px)" srcset={rel('images/lockup-mobile-white.svg', u)} width="1120" height="208" />
+          <img src={rel('images/lockup-white.svg', u)} alt="Stella Crispo, Divine ReConnection" width="1092" height="174" loading="lazy" />
         </picture>
         <p class="headline">When you are ready, Stella is here.</p>
         <div class="ctas">
@@ -87,7 +87,7 @@ const year = new Date().getFullYear();
 
     <div class="base">
       <div class="sign">
-        <a class="wordmark hit" href={rel('', u)}><img src={rel('images/wordmark-white.svg', u)} alt="Divine ReConnection" width="1019" height="75" loading="lazy" /></a>
+        <a class="wordmark hit" href={rel('', u)}><img src={rel('images/wordmark-white.svg', u)} alt="Divine ReConnection" width="1034" height="76" loading="lazy" /></a>
         <p>© {year} {SITE.name}. All rights reserved.</p>
       </div>
       <div class="credit">
@@ -153,8 +153,9 @@ const year = new Date().getFullYear();
     margin-bottom: 1.75rem;
   }
   .lockup img {
-    /* 0.867 of round 2, then x1.049 for the round 7 starburst: same letter height */
-    width: clamp(237px, 27.3vw, 364px);
+    /* 0.867 of round 2, x1.049 for the round 7 starburst, x1.014 for round 8's
+       bigger star: same letter height */
+    width: clamp(240px, 27.7vw, 369px);
     max-width: 100%;
     height: auto;
   }
@@ -168,13 +169,13 @@ const year = new Date().getFullYear();
     border-radius: 6px;
   }
   .wordmark img {
-    width: 236px; /* 224px before the starburst widened the file */
+    width: 240px; /* 224px before the starburst, 236px before round 8's bigger star */
     max-width: 100%;
     height: auto;
   }
   @media (max-width: 640px) {
     .wordmark img {
-      width: 181px;
+      width: 184px;
     }
   }
   .headline {
