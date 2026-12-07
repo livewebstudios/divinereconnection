@@ -110,8 +110,8 @@ const schema = [
           that helping others has become part of her own.
         </p>
 
-        <figure class="forgive" data-reveal>
-          <span class="fg-star" data-parallax="0.18" aria-hidden="true"><Star tone="white" size={22} /></span>
+        <figure class="forgive" data-reveal data-parallax-scope>
+          <span class="fg-star" data-parallax="0.12" aria-hidden="true"><Star tone="white" size={22} /></span>
           <blockquote>
             <p>“Forgiveness IS for the other person too. They need it to heal whether they know it or not.”</p>
           </blockquote>
@@ -295,16 +295,18 @@ const schema = [
     border-radius: 2px;
     background: var(--color-rose);
   }
+  /* The figure is its own parallax scope, so the star drifts with the card
+     (24px each way at most) and never leaves it. */
   .fg-star {
     position: absolute;
-    top: 1.5rem;
+    top: 2rem;
     right: 1.75rem;
     z-index: -1;
     pointer-events: none;
   }
   @media (max-width: 560px) {
     .fg-star {
-      top: 0.9rem;
+      top: 1.75rem;
       right: 1rem;
     }
   }
