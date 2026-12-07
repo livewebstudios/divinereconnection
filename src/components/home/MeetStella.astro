@@ -1,8 +1,10 @@
 ---
 // Meet Stella. Trust for every door comes from the person, so this is the
 // one long-form section on the home page: who she is, the line about her own
-// divine connection at the center of the work, and the credential that
-// answers "is she trained?".
+// divine connection at the center of the work.
+// Round 8: the "Certified Pranic Healer" card beside the photo is gone
+// (Stella, 12-06: "Please take out Pranic Healing bubble with the
+// certification list"). Her training still reads in the first paragraph.
 // Photo: Stella's hand-on-chin portrait (round 6, swapped with About) in the arch frame, with her
 // signature over a soft dark-purple scrim at the bottom left.
 import { rel } from '../../lib/url';
@@ -29,15 +31,6 @@ const u = Astro.url;
         >
           <div class="sig-over"><img src={rel('images/signature-white.svg', u)} alt="" width="473" height="153" loading="lazy" /></div>
         </Photo>
-      </div>
-      <div class="cred" data-parallax="0.22" data-reveal>
-        <p class="cred-k">Certified Pranic Healer</p>
-        <ul>
-          <li>Advanced Pranic Healing</li>
-          <li>Pranic Psychotherapy</li>
-          <li>Pranic Crystal Healing</li>
-          <li>Pranic Psychic Self-Defense</li>
-        </ul>
       </div>
       <div class="petal-a" data-parallax="0.35" data-parallax-rotate="50" aria-hidden="true"><Petal tone="lavender" size={56} /></div>
       <div class="star-a" data-parallax="0.28" aria-hidden="true"><Star tone="lavender" size={20} /></div>
@@ -86,7 +79,6 @@ const u = Astro.url;
     max-width: 480px;
     width: 100%;
     margin-inline: auto;
-    padding-bottom: 3rem;
   }
   .frame {
     aspect-ratio: 4 / 5;
@@ -107,59 +99,6 @@ const u = Astro.url;
   .sig-over img {
     width: 45%;
     height: auto;
-  }
-  .cred {
-    position: absolute;
-    right: -1.5rem;
-    bottom: 0;
-    width: 260px;
-    padding: 1.25rem 1.35rem;
-    border-radius: 20px;
-    background: var(--color-white);
-    border: 1px solid var(--color-gray-200);
-    box-shadow: var(--shadow-lift);
-  }
-  .cred-k {
-    font-family: var(--font-display);
-    font-size: 1.375rem;
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--color-purple-deep);
-    margin-bottom: 0.6rem;
-  }
-  .cred ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.3rem;
-    font-size: 0.875rem;
-    color: var(--color-gray-600);
-  }
-  .cred li {
-    display: flex;
-    gap: 0.5rem;
-    align-items: baseline;
-  }
-  .cred li::before {
-    content: '';
-    flex: none;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-rose);
-    transform: translateY(-2px);
-  }
-  /* 960-1119px: the photo column is at its narrowest, and the card would
-     cover the end of the signature. Card slides a little further into the
-     gap and the signature runs slightly smaller (round 5 /layout). */
-  @media (min-width: 960px) and (max-width: 1119px) {
-    .cred {
-      right: -2.5rem;
-    }
-    .sig-over img {
-      width: 38%;
-    }
   }
   .petal-a {
     position: absolute;
@@ -244,17 +183,6 @@ const u = Astro.url;
     .ways li + li {
       border-left: 0;
       border-top: 1px solid var(--color-gray-200);
-    }
-    /* Phones: the card tucks just under the frame (24px overlap) so it
-       never covers the signature at the bottom left of the photo. */
-    .visual {
-      padding-bottom: 0;
-    }
-    .cred {
-      position: relative;
-      right: auto;
-      width: 240px;
-      margin: -1.5rem -0.5rem 0 auto;
     }
   }
 </style>
