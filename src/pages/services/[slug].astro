@@ -95,24 +95,26 @@ const others = services.filter((o) => o.slug !== s.slug && o.door === s.door);
         <ul class="checks" data-reveal>
           {s.forWho.map((w) => <li>{w}</li>)}
         </ul>
-        <div class="fit-photo" data-reveal>
-          {s.glow ? (
-            <GlowPanel src={s.glow} tilt={-2} />
-          ) : (
-            s.photo && (
-              <Photo
-                name={s.photo}
-                widths={[480, 800]}
-                width={800}
-                height={1000}
-                tilt={-2}
-                hue={s.photoHue ?? true}
-                sizes="(min-width: 400px) 320px, calc(100vw - 4rem)"
-                alt={s.photoAlt ?? ''}
-              />
-            )
-          )}
-        </div>
+        {
+          (s.glow || s.photo) && (
+            <div class:list={['fit-photo', { 'fit-photo--small': s.photoSize === 'small' }]} data-reveal>
+              {s.glow ? (
+                <GlowPanel src={s.glow} tilt={-2} />
+              ) : (
+                <Photo
+                  name={s.photo!}
+                  widths={[480, 800]}
+                  width={800}
+                  height={1000}
+                  tilt={-2}
+                  hue={s.photoHue ?? true}
+                  sizes={s.photoSize === 'small' ? '240px' : '(min-width: 400px) 320px, calc(100vw - 4rem)'}
+                  alt={s.photoAlt ?? ''}
+                />
+              )}
+            </div>
+          )
+        }
       </div>
 
       <div class="expect">
@@ -258,6 +260,10 @@ const others = services.filter((o) => o.slug !== s.slug && o.door === s.door);
   .fit-photo {
     width: min(100%, 340px);
     margin-top: 2.5rem;
+  }
+  /* Round 9: a smaller print (Healing Hands), about 25% under the usual size */
+  .fit-photo--small {
+    width: min(100%, 240px);
   }
   .fit-who .lede {
     margin-bottom: 2rem;

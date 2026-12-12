@@ -63,12 +63,6 @@ const schema = [
             <div class="sig-over"><img src={rel('images/signature-white.svg', u)} alt="" width="473" height="153" loading="lazy" /></div>
           </Photo>
         </div>
-        <ul class="creds" aria-label="Training">
-          <li>Advanced Pranic Healing</li>
-          <li>Pranic Psychotherapy</li>
-          <li>Pranic Crystal Healing</li>
-          <li>Pranic Psychic Self-Defense</li>
-        </ul>
       </aside>
 
       <article class="prose" data-reveal-group>
@@ -146,9 +140,10 @@ const schema = [
       align-items: start;
     }
   }
-  /* Portrait plus training list is about 700px tall: it only sticks on
-     screens tall enough to show all of it (never cut off at 1280 x 720). */
-  @media (min-width: 960px) and (min-height: 880px) {
+  /* Round 9: the training list is gone (Stella, 12-10), so the portrait
+     alone is at most 525px tall. It sticks on any screen tall enough to show
+     all of it below the header (never cut off at 1280 x 720). */
+  @media (min-width: 960px) and (min-height: 720px) {
     .side {
       position: sticky;
       top: calc(var(--header-h) + 2.5rem);
@@ -176,27 +171,6 @@ const schema = [
   .sig-over img {
     width: 45%;
     height: auto;
-  }
-  .creds {
-    list-style: none;
-    margin: 1.5rem 0 0;
-    padding: 1.25rem 1.4rem;
-    border-radius: 20px;
-    background: var(--color-white);
-    border: 1px solid var(--color-gray-200);
-    display: grid;
-    gap: 0.4rem;
-    font-size: 0.9375rem;
-    color: var(--color-ink);
-  }
-  .creds li::before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin: 0 0.6rem 0.15rem 0;
-    border-radius: 50%;
-    background: var(--color-rose);
   }
 
   .prose {

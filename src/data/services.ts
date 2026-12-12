@@ -27,6 +27,7 @@ export type Service = {
   photoAlt?: string;
   photoHue?: 'strong'; // a deeper violet cast (Stella asked for a purple hue)
   glow?: string; // decorative glow panel in place of the photo (path under public/)
+  photoSize?: 'small'; // a smaller print, about 240px wide (round 9: Healing Hands)
 };
 
 export const SUPPORT_LINE =
@@ -147,8 +148,10 @@ export const services: Service[] = [
     formService: 'Pranic Healing',
     // Round 6c (12-03): an original Healing Hands image (made to replace
     // Stella's watermarked stock file) replaces the purple energy glow.
+    // Round 9 (Stella, 12-10): "Please shrink 'hands' pic": about 25% smaller.
     photo: 'healing-hands',
     photoAlt: 'Two open hands holding soft light and sparkles.',
+    photoSize: 'small',
   },
   {
     slug: 'spiritual-guidance',
@@ -243,8 +246,7 @@ export const services: Service[] = [
       },
     ],
     formService: 'Readings',
-    photo: 'stella-readings',
-    photoAlt: 'Stella Crispo with a quiet smile.',
+    // Round 9 (Stella, 12-10): no photo on Readings.
   },
   {
     slug: 'spiritual-communication',
@@ -291,9 +293,7 @@ export const services: Service[] = [
       },
     ],
     formService: 'Spiritual Communication',
-    // Round 6b: full-size purple rose original. The sunset stays on the home quote band.
-    photo: 'rose-bloom',
-    photoAlt: 'A purple rose in full bloom.',
+    // Round 9 (Stella, 12-10): the rose moved to Testimonials. No photo here.
   },
 ];
 
