@@ -162,8 +162,11 @@ const { eyebrow, title, intro, asideShown = false } = Astro.props;
     .ph-aside {
       display: none;
     }
+    /* Extra room above: the aside drifts up to 60px with its parallax and
+       must never slide into the intro line. */
     .ph-aside--shown {
       display: grid;
+      margin-top: 1.5rem;
     }
   }
 </style>
