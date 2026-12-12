@@ -73,6 +73,10 @@ const schema = [
 // right beside them (Stella's HEALING_NOTE) so no result reads as a medical promise.
 const healingNotes = isHealing ? testimonials.filter((t) => t.healing) : [];
 const others = services.filter((o) => o.slug !== s.slug && o.door === s.door);
+// The hero fact card is desktop only (PageHero hides its aside below 960px).
+// Round 9 moved Guidance's "Where we meet" into that card, so phones get the
+// same line under the checklist when no expect item already covers it.
+const whereOnPhone = !isPrayer && s.where && !s.expect.some((e) => /where/i.test(e.heading)) ? s.where : '';
 ---
 
 <Base title={s.title} description={s.description} schema={schema}>
@@ -95,6 +99,11 @@ const others = services.filter((o) => o.slug !== s.slug && o.door === s.door);
         <ul class="checks" data-reveal>
           {s.forWho.map((w) => <li>{w}</li>)}
         </ul>
+        {whereOnPhone && (
+          <p class="where-phone" data-reveal>
+            <strong>Where we meet.</strong> {whereOnPhone}
+          </p>
+        )}
         {
           (s.glow || s.photo) && (
             <div class:list={['fit-photo', { 'fit-photo--small': s.photoSize === 'small' }]} data-reveal>
@@ -264,6 +273,18 @@ const others = services.filter((o) => o.slug !== s.slug && o.door === s.door);
   /* Round 9: a smaller print (Healing Hands), about 25% under the usual size */
   .fit-photo--small {
     width: min(100%, 240px);
+  }
+  .where-phone {
+    margin: 1.75rem 0 0;
+    color: var(--color-ink-soft);
+  }
+  .where-phone strong {
+    color: var(--color-purple-deep);
+  }
+  @media (min-width: 960px) {
+    .where-phone {
+      display: none;
+    }
   }
   .fit-who .lede {
     margin-bottom: 2rem;
