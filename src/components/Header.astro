@@ -9,8 +9,9 @@ import { services } from '../data/services';
 import MobileNav from './islands/MobileNav';
 
 const u = Astro.url;
-// Round 7 (Stella, 12-05): Pranic Healing is its own last tab, so the
-// Services dropdown holds four choices instead of five. It stays in
+// Round 7 (Stella, 12-05): Pranic Healing is its own tab, so the Services
+// dropdown holds four choices instead of five. Round 9 (Stella, 12-10): it
+// sits right after Services, before Testimonials, on desktop and mobile. It stays in
 // services.ts (the /services/ list, JSON-LD and footer still use it).
 const PRANIC = 'pranic-healing';
 const menuServices = services.filter((s) => s.slug !== PRANIC);
@@ -21,11 +22,11 @@ const links = [
   { label: 'Home', href: '' },
   { label: 'About', href: 'about/' },
   { label: 'Services', href: 'services/', children: true },
+  { label: 'Pranic Healing', href: `services/${PRANIC}/` },
   { label: 'Testimonials', href: 'testimonials/' },
   { label: 'Events', href: 'events/' },
   { label: 'Blog', href: 'blog/' },
   { label: 'Contact', href: 'contact/' },
-  { label: 'Pranic Healing', href: `services/${PRANIC}/` },
 ];
 const blurbs: Record<string, string> = {
   prayer: 'Someone to pray with you',

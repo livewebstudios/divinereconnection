@@ -9,7 +9,6 @@
 // signature over a soft dark-purple scrim at the bottom left.
 import { rel } from '../../lib/url';
 import { FAITH_LINE } from '../../data/services';
-import Petal from '../Petal.astro';
 import Photo from '../Photo.astro';
 import Star from '../Star.astro';
 
@@ -32,7 +31,7 @@ const u = Astro.url;
           <div class="sig-over"><img src={rel('images/signature-white.svg', u)} alt="" width="473" height="153" loading="lazy" /></div>
         </Photo>
       </div>
-      <div class="petal-a" data-parallax="0.35" data-parallax-rotate="50" aria-hidden="true"><Petal tone="lavender" size={56} /></div>
+      <div class="star-lg" data-parallax="0.35" data-parallax-rotate="50" aria-hidden="true"><Star tone="lavender" size={34} /></div>
       <div class="star-a" data-parallax="0.28" aria-hidden="true"><Star tone="lavender" size={20} /></div>
       <div class="star-b" data-parallax="0.42" aria-hidden="true"><Star tone="rose" size={12} /></div>
     </div>
@@ -100,7 +99,7 @@ const u = Astro.url;
     width: 45%;
     height: auto;
   }
-  .petal-a {
+  .star-lg {
     position: absolute;
     left: -1.5rem;
     top: 18%;

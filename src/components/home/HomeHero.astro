@@ -2,11 +2,11 @@
 // Home hero. Reference template: a big rounded stage with real-feeling
 // objects floating around the headline. Here the stage is Stella's purple
 // ocean and the objects are the three moments of working with her: a prayer
-// request on paper, a session request, and her personal reply. Petals float
-// on the water. Headline sits on the sky, left, where contrast is strongest.
+// request on paper, a session request, and her personal reply. Starbursts
+// float on the water (round 9: they were petals). Headline sits on the sky,
+// left, where contrast is strongest.
 import Ocean from '../Ocean.astro';
 import PrayerNote from '../PrayerNote.astro';
-import Petal from '../Petal.astro';
 import Photo from '../Photo.astro';
 import Star from '../Star.astro';
 import { rel } from '../../lib/url';
@@ -83,9 +83,9 @@ const u = Astro.url;
         </div>
       </div>
 
-      <div class="o o-p1" data-depth="50"><div class="bob bob-water"><div data-enter-obj><Petal tone="blush" size={70} /></div></div></div>
-      <div class="o o-p2" data-depth="64"><div class="bob bob-water2"><div data-enter-obj><Petal tone="lavender" size={46} /></div></div></div>
-      <div class="o o-p3" data-depth="40"><div class="bob bob-water"><div data-enter-obj><Petal tone="deep" size={34} /></div></div></div>
+      <div class="o o-st1" data-depth="50"><div class="bob bob-water"><div data-enter-obj><Star tone="lavender" size={42} /></div></div></div>
+      <div class="o o-st2" data-depth="64"><div class="bob bob-water2"><div data-enter-obj><Star tone="lavender" size={28} /></div></div></div>
+      <div class="o o-st3" data-depth="40"><div class="bob bob-water"><div data-enter-obj><Star tone="deep" size={20} /></div></div></div>
     </div>
   </div>
 </section>
@@ -264,25 +264,25 @@ const u = Astro.url;
     bottom: 13%;
     right: 5%;
   }
-  .o-p1 {
+  .o-st1 {
     bottom: 9%;
     left: 46%;
   }
-  .o-p2 {
+  .o-st2 {
     bottom: 26%;
     right: 3%;
   }
-  .o-p3 {
+  .o-st3 {
     bottom: 6%;
     left: 8%;
   }
-  .o-p1 :global(svg) {
+  .o-st1 :global(svg) {
     rotate: 24deg;
   }
-  .o-p2 :global(svg) {
+  .o-st2 :global(svg) {
     rotate: -40deg;
   }
-  .o-p3 :global(svg) {
+  .o-st3 :global(svg) {
     rotate: 70deg;
   }
 
@@ -405,7 +405,7 @@ const u = Astro.url;
     color: var(--color-ink);
   }
 
-  /* Idle float. Paper and cards hover; petals ride the swell. */
+  /* Idle float. Paper and cards hover; stars ride the swell. */
   .bob {
     animation: bob 7s ease-in-out infinite;
   }
@@ -489,15 +489,15 @@ const u = Astro.url;
     .o-reply {
       display: none;
     }
-    .o-p1 {
+    .o-st1 {
       bottom: 16px;
       left: 10%;
     }
-    .o-p2 {
+    .o-st2 {
       bottom: 230px;
       right: 8%;
     }
-    .o-p3 {
+    .o-st3 {
       display: none;
     }
   }
@@ -525,7 +525,7 @@ const u = Astro.url;
       bottom: 196px;
       left: 3%;
     }
-    .o-p2 {
+    .o-st2 {
       bottom: 330px;
     }
     .o-note {

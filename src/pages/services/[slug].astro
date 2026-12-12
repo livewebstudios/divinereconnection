@@ -7,7 +7,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import FactCard from '../../components/FactCard.astro';
 import Faq from '../../components/Faq.astro';
-import Petal from '../../components/Petal.astro';
+import Star from '../../components/Star.astro';
 import TestimonialNote from '../../components/TestimonialNote.astro';
 import Photo from '../../components/Photo.astro';
 import GlowPanel from '../../components/GlowPanel.astro';
@@ -83,7 +83,7 @@ const others = services.filter((o) => o.slug !== s.slug && o.door === s.door);
     </Fragment>
     <Fragment slot="aside">
       <FactCard title={isPrayer ? 'Prayer with Stella' : s.nav} rows={facts} />
-      <div class="hero-petal"><Petal tone="blush" size={58} /></div>
+      <div class="hero-star"><Star tone="lavender" size={35} /></div>
     </Fragment>
   </PageHero>
 
@@ -228,7 +228,7 @@ const others = services.filter((o) => o.slug !== s.slug && o.door === s.door);
     font-size: 1.3rem;
     color: var(--color-purple-deep);
   }
-  .hero-petal {
+  .hero-star {
     position: absolute;
     left: 6%;
     bottom: -10px;

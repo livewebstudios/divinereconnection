@@ -1,6 +1,9 @@
 ---
 // The star between the words in Stella's logo, used as a floating motif.
 // Round 3: stars join the petals as the second floating motif (Stella, 11-23).
+// Round 9: Stella could not tell what the petals were, so the starburst is
+// now the only floating motif. The petal spots use it at about 60% of the old
+// petal size (up to 42px), and a deep tone stands in for the deep petal.
 // Twinkle is CSS only: each star gets one of six timings in turn, with
 // different lengths, so no two pulse together. Drift comes from the
 // parent's data-parallax. Reduced motion: still and fully visible.
@@ -8,8 +11,8 @@
 // around a small round centre) won the /stars/ preview. Round 8: the preview
 // is retired, so it is the only shape. The same path is in every logo file.
 interface Props {
-  size?: number; // px, 28 at most
-  tone?: 'lavender' | 'rose' | 'white';
+  size?: number; // px, 44 at most
+  tone?: 'lavender' | 'rose' | 'white' | 'deep';
   class?: string;
 }
 const STARBURST =
@@ -18,7 +21,7 @@ const { size = 16, tone = 'lavender', class: cls = '' } = Astro.props;
 const g = globalThis as { __drStar?: number };
 g.__drStar = (g.__drStar ?? 0) + 1;
 const timing = (g.__drStar % 6) + 1;
-const px = Math.min(size, 28);
+const px = Math.min(size, 44);
 ---
 
 <svg class={`star star--${tone} tw-${timing} ${cls}`} width={px} height={px} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
@@ -39,6 +42,10 @@ const px = Math.min(size, 28);
   .star--rose {
     fill: var(--color-rose);
     filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-rose) 50%, transparent));
+  }
+  .star--deep {
+    fill: var(--color-purple);
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-purple) 45%, transparent));
   }
   .star--white {
     fill: var(--color-white);

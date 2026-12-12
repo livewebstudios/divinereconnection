@@ -3,7 +3,6 @@
 // notes, not a carousel: the launch set is small and honest, so each gets
 // room to be read. Only non-medical testimonials appear on the home page.
 import TestimonialNote from '../TestimonialNote.astro';
-import Petal from '../Petal.astro';
 import Star from '../Star.astro';
 import { testimonials } from '../../data/testimonials';
 import { rel } from '../../lib/url';
@@ -26,8 +25,8 @@ const picks = testimonials.filter((t) => t.home);
           </div>
         ))
       }
-      <div class="pa" data-parallax="0.4" data-parallax-rotate="60" aria-hidden="true"><Petal tone="blush" size={60} /></div>
-      <div class="pb" data-parallax="0.28" data-parallax-rotate="-40" aria-hidden="true"><Petal tone="deep" size={38} /></div>
+      <div class="pa" data-parallax="0.4" data-parallax-rotate="60" aria-hidden="true"><Star tone="lavender" size={36} /></div>
+      <div class="pb" data-parallax="0.28" data-parallax-rotate="-40" aria-hidden="true"><Star tone="deep" size={23} /></div>
       <div class="sa" data-parallax="0.34" aria-hidden="true"><Star tone="rose" size={14} /></div>
       <div class="sb" data-parallax="0.22" aria-hidden="true"><Star tone="lavender" size={20} /></div>
     </div>
@@ -87,7 +86,7 @@ const picks = testimonials.filter((t) => t.home);
     bottom: 3rem;
   }
   /* Phones: the notes stack, so the pair moves below them, beside the
-     petal, clear of the heading. */
+     larger star, clear of the heading. */
   @media (max-width: 819px) {
     .sa {
       top: auto;
