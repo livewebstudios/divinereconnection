@@ -189,7 +189,7 @@ export default function RequestForm({ kind, action, services = [], defaultServic
                         Choose one
                       </option>
                       <option>Private party</option>
-                      <option>Group or meetup</option>
+                      <option>Group or presentation</option>
                       <option>Podcast or interview</option>
                       <option>Something else</option>
                     </select>

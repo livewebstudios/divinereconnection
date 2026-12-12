@@ -100,7 +100,7 @@ export const services: Service[] = [
       'No-touch Pranic Healing with certified healer Stella Crispo. Remote sessions, or in person in Montclair, NJ on request. $65, sliding scale.',
     h1: 'Pranic Healing with Stella Crispo.',
     intro:
-      'Pranic Healing is a no-touch energy healing modality. Stella works with your energy and the divine to clear what feels heavy and strengthen what feels depleted. Healings are all remote unless in-person is specifically requested.',
+      'Pranic Healing is a no-touch energy healing modality. Stella works with your energy and the divine to clear what feels heavy and strengthen what feels depleted. Healings are all remote unless in-person is requested.',
     where: 'Free consultations in Montclair, NJ, via phone or remote.',
     forWhoLead: 'People usually turn to Pranic Healing when:',
     card: 'A no-touch energy healing modality. Healings are remote unless in-person is requested, and you do not need to be present in real time.',
@@ -115,7 +115,7 @@ export const services: Service[] = [
     expect: [
       {
         heading: 'What it is',
-        body: 'Pranic Healing was founded by Master Choa Kok Sui and is based on the body’s ability to heal itself. It is non-denominational and works with energy or “prana.” Pranic Healing is both gentle and powerful helping to heal simple ailments such as headaches and cuts to complex conditions such as diabetes, cardiovascular issues and kidney disease. It is also effective for psychological and emotional obstacles such as depression, anxiety and addiction. Do not hesitate to contact Stella for more information and a free consultation.',
+        body: 'Pranic Healing was founded by Master Choa Kok Sui and is based on the body’s ability to heal itself. It is non-denominational and works with energy or “prana.” It is gentle and powerful, and people come to it for everything from headaches and minor injuries to long-term illness. It is also highly successful for those suffering from emotional weight such as anxiety, depression and addiction. All is alongside the care they get from their doctors. Contact Stella for more information and a free consultation.',
       },
       {
         heading: 'Powerful remote healing',
@@ -161,6 +161,8 @@ export const services: Service[] = [
     h1: 'Guidance for where you are right now.',
     intro:
       'A conversation not a performance. Bring the decision you keep circling, the conflict you cannot settle or the question you have not answered yet, and talk it through with Stella.',
+    // Round 9 (Stella, 12-10): "Where we meet" moves to the right, in the fact card.
+    where: 'In person in Montclair, NJ, by phone or online. Choose whichever helps you speak freely.',
     card: 'Honest, caring guidance when you are at a crossroads, facing a decision or just need to talk it through.',
     price: '$85',
     priceNote: 'per session',
@@ -174,10 +176,6 @@ export const services: Service[] = [
       {
         heading: 'A real conversation',
         body: 'Stella shares what she senses and you can ask questions along the way. Life path, decisions, conflict, or just talking things through.',
-      },
-      {
-        heading: 'Where we meet',
-        body: 'In person in Montclair, NJ, by phone or online. Choose whatever helps you speak freely.',
       },
     ],
     faqs: [

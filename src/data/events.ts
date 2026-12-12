@@ -17,6 +17,5 @@ export const podcasts: Podcast[] = [
     detail: 'Season 4, Episode 2',
     note: 'Listen to Stella’s 2026 predictions here!',
   },
-  // Title and host: CONFIRM. Believed to be her Global Podcast Network interview.
-  { id: 'm4cV-Fzdqz0', show: 'Podcast interview', detail: 'Stella on healing' },
+  { id: 'm4cV-Fzdqz0', show: 'Podcast Interview with Jill Niccolini', detail: 'Stella on Pranic Healing and more.' },
 ];
