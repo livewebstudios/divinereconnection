@@ -5,6 +5,9 @@
 // Slot "aside" takes one floating object that says what the page is for.
 // No lockup in the hero (Jon, 11-24): it sat too close to the header
 // wordmark, which already carries the name.
+// asideShown (round 9): the aside is real content (an image with alt text),
+// so it is not aria-hidden and stays visible below 960px, centered under
+// the copy. Every other page keeps the decorative, desktop-only aside.
 import Ocean from './Ocean.astro';
 import Star from './Star.astro';
 
@@ -12,8 +15,9 @@ interface Props {
   eyebrow?: string;
   title: string;
   intro?: string;
+  asideShown?: boolean;
 }
-const { eyebrow, title, intro } = Astro.props;
+const { eyebrow, title, intro, asideShown = false } = Astro.props;
 ---
 
 <section class="ph" aria-labelledby="page-title">
@@ -34,7 +38,7 @@ const { eyebrow, title, intro } = Astro.props;
       </div>
       {
         Astro.slots.has('aside') && (
-          <div class="ph-aside" aria-hidden="true" data-parallax="0.3">
+          <div class:list={['ph-aside', { 'ph-aside--shown': asideShown }]} aria-hidden={asideShown ? undefined : 'true'} data-parallax="0.3">
             <slot name="aside" />
           </div>
         )
@@ -157,6 +161,9 @@ const { eyebrow, title, intro } = Astro.props;
   @media (max-width: 959px) {
     .ph-aside {
       display: none;
+    }
+    .ph-aside--shown {
+      display: grid;
     }
   }
 </style>

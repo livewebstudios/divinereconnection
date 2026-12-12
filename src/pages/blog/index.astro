@@ -1,8 +1,12 @@
 ---
 // Blog index. Stella writes posts herself through Decap; newest first.
+// Round 9 (Stella, 12-11, "Please put on Blog"): her purple energy image in
+// the hero, a paper print like the service photos. She asked to keep it as
+// close to the original as possible: native 225px, no hue, no glow, no crop.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
 import { SITE } from '../../config';
 import { rel } from '../../lib/url';
 
@@ -25,7 +29,22 @@ const schema = [
   description="Reflections on faith, healing and reconnection from Stella Crispo."
   schema={schema}
 >
-  <PageHero eyebrow="Blog" title="Thoughts." intro="Reflections on faith, healing and reconnection from Stella to you." />
+  <PageHero eyebrow="Blog" title="Thoughts." intro="Reflections on faith, healing and reconnection from Stella to you." asideShown>
+    <Fragment slot="aside">
+      <div class="energy">
+        <Photo
+          name="purple-energy"
+          widths={[225]}
+          width={225}
+          height={224}
+          hue={false}
+          tilt={1.5}
+          sizes="225px"
+          alt="A radiant burst of purple and blue light."
+        />
+      </div>
+    </Fragment>
+  </PageHero>
 
   <section class="section" aria-label="Posts">
     <div class="wrap">
@@ -48,6 +67,11 @@ const schema = [
 </Base>
 
 <style>
+  /* 225px image plus the 10px paper border each side; never upscaled. */
+  .energy {
+    width: 245px;
+    max-width: 100%;
+  }
   .posts {
     list-style: none;
     margin: 0 auto;

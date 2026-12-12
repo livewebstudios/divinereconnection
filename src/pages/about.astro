@@ -3,14 +3,11 @@
 // stays in view. Her current About page is a wall of text; the fix is
 // shorter paragraphs and subheads, not more sections. The healing results
 // line is Stella's own wording (round 2) and always sits with her healing note.
-// Round 8: her own line on forgiveness (Stella, 12-06) closes the story as a
-// set-apart quote, before the call to action: the QuoteBand look (deep purple
-// wash, large upright serif, one floating star) at inner-page size, no photo.
+// Round 9: the forgiveness quote moved to Contact, under her photo (Stella, 12-11).
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Petal from '../components/Petal.astro';
 import Photo from '../components/Photo.astro';
-import Star from '../components/Star.astro';
 import { FAITH_LINE, HEALING_NOTE } from '../data/services';
 import { SITE } from '../config';
 import { rel } from '../lib/url';
@@ -104,14 +101,6 @@ const schema = [
           conflict and finding emotional peace. She is grateful to use her gifts and training to help people on their journey and says
           that helping others has become part of her own.
         </p>
-
-        <figure class="forgive" data-reveal data-parallax-scope>
-          <span class="fg-star" data-parallax="0.12" aria-hidden="true"><Star tone="white" size={22} /></span>
-          <blockquote>
-            <p>“Forgiveness IS for the other person too. They need it to heal whether they know it or not.”</p>
-          </blockquote>
-          <figcaption>Stella Crispo, Divine ReConnection</figcaption>
-        </figure>
 
         <div class="next" data-reveal>
           <a class="btn" href={rel('contact/', u)}>Request a session <span class="arrow" aria-hidden="true">→</span></a>
@@ -221,69 +210,6 @@ const schema = [
     color: var(--color-purple-deep) !important;
     padding-left: 1.25rem;
     border-left: 3px solid var(--color-rose);
-  }
-  /* Stella's forgiveness quote: the home QuoteBand's wash and type, sized
-     for the story column. Upright (italics stay on "divine"). Text is
-     --color-on-dark on purple-ink to purple-deep: 9:1 or better. */
-  .forgive {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    margin: 3.5rem 0 0;
-    padding: clamp(2rem, 1.25rem + 3vw, 3.25rem) clamp(1.5rem, 1rem + 3vw, 3rem);
-    border-radius: 28px;
-    background:
-      radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--color-lavender) 22%, transparent) 0%, transparent 60%),
-      linear-gradient(160deg, var(--color-purple-deep) 0%, var(--color-purple-ink) 100%);
-    box-shadow: var(--shadow-lift);
-  }
-  .forgive blockquote {
-    margin: 0;
-  }
-  .forgive p {
-    margin: 0;
-    max-width: 26ch;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-style: normal;
-    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
-    line-height: 1.2;
-    color: var(--color-on-dark) !important;
-    text-wrap: pretty;
-  }
-  .forgive figcaption {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-on-dark-muted);
-  }
-  .forgive figcaption::before {
-    content: '';
-    flex: none;
-    width: 28px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--color-rose);
-  }
-  /* The figure is its own parallax scope, so the star drifts with the card
-     (24px each way at most) and never leaves it. */
-  .fg-star {
-    position: absolute;
-    top: 2rem;
-    right: 1.75rem;
-    z-index: -1;
-    pointer-events: none;
-  }
-  @media (max-width: 560px) {
-    .fg-star {
-      top: 1.75rem;
-      right: 1rem;
-    }
   }
   .next {
     display: flex;

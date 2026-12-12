@@ -1,11 +1,15 @@
 ---
 // Contact. Every way to reach Stella, then the request form. Phone first,
 // because many people would rather call than type something personal.
+// Round 9 (Stella, 12-11): her forgiveness quote, new wording, sits under
+// her photo here (it left About). Same look as round 8: deep purple wash,
+// upright serif, one white starburst that drifts with its own card.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import FactCard from '../components/FactCard.astro';
 import RequestForm from '../components/islands/RequestForm';
 import Photo from '../components/Photo.astro';
+import Star from '../components/Star.astro';
 import { serviceOptions } from '../data/services';
 import { SITE, FORMS } from '../config';
 import { rel } from '../lib/url';
@@ -66,6 +70,13 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', abou
             alt="Stella Crispo seated at a table, leaning in with a smile."
           />
         </div>
+        <figure class="forgive" data-reveal data-parallax-scope>
+          <span class="fg-star" data-parallax="0.12" aria-hidden="true"><Star tone="white" size={22} /></span>
+          <blockquote>
+            <p>“Forgiveness IS for the other person too since in forgiving, you are transmitting love, the ultimate healer.”</p>
+          </blockquote>
+          <figcaption>Stella Crispo, Divine ReConnection</figcaption>
+        </figure>
       </div>
       <div data-reveal>
         <RequestForm client:visible kind="session" action={FORMS.contact} services={serviceOptions} phone={SITE.phone} phoneHref={SITE.phoneHref} email={SITE.email} />
@@ -135,5 +146,69 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', abou
   .note {
     margin-top: 0.5rem;
     color: var(--color-gray-600);
+  }
+  /* Stella's forgiveness quote: the home QuoteBand's wash and type, as wide
+     as the photo above it. Text is --color-on-dark on purple-ink to
+     purple-deep: 9:1 or better. */
+  .forgive {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: min(100%, 480px);
+    margin: 2rem 0 0;
+    padding: clamp(1.75rem, 1.25rem + 2vw, 2.5rem) clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    border-radius: 28px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--color-lavender) 22%, transparent) 0%, transparent 60%),
+      linear-gradient(160deg, var(--color-purple-deep) 0%, var(--color-purple-ink) 100%);
+    box-shadow: var(--shadow-lift);
+  }
+  .forgive blockquote {
+    margin: 0;
+  }
+  .forgive p {
+    margin: 0;
+    max-width: 24ch;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-style: normal;
+    font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+    line-height: 1.22;
+    color: var(--color-on-dark);
+    text-wrap: pretty;
+  }
+  .forgive figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-on-dark-muted);
+  }
+  .forgive figcaption::before {
+    content: '';
+    flex: none;
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-rose);
+  }
+  /* The figure is its own parallax scope, so the star drifts with the card
+     (24px each way at most) and never leaves it. Reduced motion: still. */
+  .fg-star {
+    position: absolute;
+    top: 1.75rem;
+    right: 1.5rem;
+    z-index: -1;
+    pointer-events: none;
+  }
+  @media (max-width: 560px) {
+    .fg-star {
+      top: 1.5rem;
+      right: 1rem;
+    }
   }
 </style>
